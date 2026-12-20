@@ -56,4 +56,13 @@ public interface GoalRepository extends JpaRepository<Goal, UUID> {
 
         java.time.LocalDate getAchievedOn();
     }
+
+    @Query("""
+            select g from Goal g
+             where g.ownerId = :owner and (
+                   lower(g.title) like :pattern escape '\\' or
+                   lower(g.description) like :pattern escape '\\')
+             order by g.updatedAt desc, g.id desc
+            """)
+    List<Goal> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }

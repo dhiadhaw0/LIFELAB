@@ -78,6 +78,13 @@ test("session silently refreshes when the access token has expired", async ({ pa
   await logIn(page, email);
   await expect(page).toHaveURL(/\/dashboard$/);
 
+  // Let the dashboard finish loading first: a request still in flight when the cookie is dropped would refresh the
+  // session from the old page at the same moment as the reload, and two refreshes with one token count as token reuse.
+  await expect(page.getByText("Welcome back, Katherine")).toBeVisible();
+  await expect(page.getByText("Nothing from others yet")).toBeVisible(); // the last cards to load
+  await expect(page.getByText("Meaningful moments will gather on your journey.")).toBeVisible();
+  await page.waitForTimeout(500);
+
   // Simulate the 15-minute access token expiring: drop only that cookie, keep the refresh cookie.
   const all = await page.context().cookies();
   await page.context().clearCookies();

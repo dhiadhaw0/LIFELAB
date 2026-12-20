@@ -19,14 +19,14 @@ class ModuleBoundaryTest {
                             "com.lifelab.auth..", "com.lifelab.user..", "com.lifelab.write..",
                             "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
                             "com.lifelab.grow..", "com.lifelab.connect..", "com.lifelab.journey..",
-                            "com.lifelab.notification..", "com.lifelab.storage..");
+                            "com.lifelab.notification..", "com.lifelab.storage..", "com.lifelab.search..", "com.lifelab.stats..");
 
     /** Feature modules talk to other modules only through their services and DTOs, never their persistence. */
     @ArchTest
     static final ArchRule feature_modules_do_not_reach_into_other_modules_persistence =
             noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
                     "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..", "com.lifelab.connect..",
-                    "com.lifelab.notification..")
+                    "com.lifelab.notification..", "com.lifelab.search..", "com.lifelab.stats..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "com.lifelab.user.repository..", "com.lifelab.user.entity..",
                             "com.lifelab.storage.repository..", "com.lifelab.storage.entity..",
@@ -56,6 +56,22 @@ class ModuleBoundaryTest {
             noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
                     "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..")
                     .should().dependOnClassesThat().resideInAnyPackage("com.lifelab.connect..", "com.lifelab.notification..")
+                    .allowEmptyShould(true);
+
+    /** Search and statistics are assembled from {@code common.search} and {@code common.stats} sources, like the timeline. */
+    @ArchTest
+    static final ArchRule search_and_stats_know_no_content_module =
+            noClasses().that().resideInAnyPackage("com.lifelab.search..", "com.lifelab.stats..")
+                    .should().dependOnClassesThat().resideInAnyPackage(
+                            "com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
+                            "com.lifelab.grow..", "com.lifelab.journey..", "com.lifelab.connect..")
+                    .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule no_content_module_depends_on_search_or_stats =
+            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
+                    "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..", "com.lifelab.connect..")
+                    .should().dependOnClassesThat().resideInAnyPackage("com.lifelab.search..", "com.lifelab.stats..")
                     .allowEmptyShould(true);
 
     @ArchTest

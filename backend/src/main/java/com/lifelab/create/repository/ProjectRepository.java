@@ -1,5 +1,6 @@
 package com.lifelab.create.repository;
 
+import org.springframework.data.domain.Pageable;
 import com.lifelab.create.entity.Project;
 import com.lifelab.create.model.ProjectStatus;
 import java.time.LocalDate;
@@ -66,4 +67,15 @@ public interface ProjectRepository extends JpaRepository<Project, UUID>, JpaSpec
 
         java.time.LocalDate getCompletedOn();
     }
+
+    @Query("""
+            select p from Project p
+             where p.ownerId = :owner and (
+                   lower(p.title) like :pattern escape '\\' or
+                   lower(p.description) like :pattern escape '\\' or
+                   lower(p.notes) like :pattern escape '\\' or
+                   lower(p.finalResult) like :pattern escape '\\')
+             order by p.updatedAt desc, p.id desc
+            """)
+    List<Project> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }

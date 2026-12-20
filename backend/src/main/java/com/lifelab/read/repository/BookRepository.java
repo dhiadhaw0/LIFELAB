@@ -1,5 +1,6 @@
 package com.lifelab.read.repository;
 
+import org.springframework.data.domain.Pageable;
 import com.lifelab.read.entity.Book;
 import com.lifelab.read.model.BookStatus;
 import java.time.LocalDate;
@@ -75,4 +76,15 @@ public interface BookRepository extends JpaRepository<Book, UUID>, JpaSpecificat
 
         java.time.LocalDate getFinishedOn();
     }
+
+    @Query("""
+            select b from Book b
+             where b.ownerId = :owner and (
+                   lower(b.title) like :pattern escape '\\' or
+                   lower(b.author) like :pattern escape '\\' or
+                   lower(b.review) like :pattern escape '\\' or
+                   lower(b.category) like :pattern escape '\\')
+             order by b.updatedAt desc, b.id desc
+            """)
+    List<Book> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }

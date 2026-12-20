@@ -5,6 +5,8 @@ import {
   LayoutDashboard,
   PenLine,
   Route,
+  Search,
+  ChartColumn,
   Settings,
   Sprout,
   Users,
@@ -29,6 +31,8 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/grow", label: "Grow", icon: Sprout, blurb: "Goals, habits and reflections." },
   { href: "/connect", label: "Connect", icon: Users, blurb: "People, sharing and discovery." },
   { href: "/journey", label: "My Life Journey", icon: Route, blurb: "Your timeline across everything." },
+  { href: "/search", label: "Search", icon: Search, blurb: "Find anything you have written, read or planned." },
+  { href: "/stats", label: "Statistics", icon: ChartColumn, blurb: "Your numbers across LIFELAB." },
   { href: "/settings", label: "Settings", icon: Settings, blurb: "Profile, privacy and account." },
 ];
 

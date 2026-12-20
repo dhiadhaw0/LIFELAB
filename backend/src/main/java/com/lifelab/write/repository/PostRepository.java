@@ -1,5 +1,6 @@
 package com.lifelab.write.repository;
 
+import org.springframework.data.domain.Pageable;
 import com.lifelab.write.entity.Post;
 import java.util.List;
 import java.util.Optional;
@@ -110,4 +111,14 @@ public interface PostRepository extends JpaRepository<Post, UUID>, JpaSpecificat
 
         java.time.Instant getPublishedAt();
     }
+
+    @Query("""
+            select p from Post p
+             where p.authorId = :owner and (
+                   lower(p.title) like :pattern escape '\\' or
+                   lower(p.subtitle) like :pattern escape '\\' or
+                   lower(p.content) like :pattern escape '\\')
+             order by p.updatedAt desc, p.id desc
+            """)
+    List<Post> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }

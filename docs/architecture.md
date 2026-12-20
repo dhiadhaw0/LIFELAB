@@ -75,6 +75,10 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - Notifications (`com.lifelab.notification`) are created synchronously by Connect actions, deduplicated for follows and likes.
 - Public reads (a profile, what it shared, comments, counts) are `permitAll` with an optional viewer and never cached across users.
 
+## Search and statistics (implemented, see [search-and-stats.md](search-and-stats.md))
+
+- Computed on request through `common.search.SearchSource` and `common.stats.StatsSource`, implemented by each module; no index, no copy, owner-scoped. ArchUnit keeps `search..` and `stats..` independent of every content module.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

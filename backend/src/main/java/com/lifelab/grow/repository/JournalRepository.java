@@ -1,5 +1,6 @@
 package com.lifelab.grow.repository;
 
+import org.springframework.data.domain.Pageable;
 import com.lifelab.grow.entity.JournalEntry;
 import java.time.LocalDate;
 import java.util.List;
@@ -50,4 +51,13 @@ public interface JournalRepository extends JpaRepository<JournalEntry, UUID>, Jp
 
         java.time.LocalDate getEntryDate();
     }
+
+    @Query("""
+            select j from JournalEntry j
+             where j.ownerId = :owner and (
+                   lower(j.title) like :pattern escape '\\' or
+                   lower(j.content) like :pattern escape '\\')
+             order by j.updatedAt desc, j.id desc
+            """)
+    List<JournalEntry> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }

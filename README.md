@@ -10,7 +10,7 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules and **Connect** are done (see [docs/roadmap.md](docs/roadmap.md)). Advanced features follow.
+> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules **Connect**, global search and statistics are done (see [docs/roadmap.md](docs/roadmap.md)). The Idea Box and challenges follow.
 > See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites
@@ -85,7 +85,7 @@ cd frontend && npm run lint && npm run typecheck
 ## Project layout
 
 ```
-backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,journey,notification,storage})
+backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,journey,notification,search,stats,storage})
 frontend/   Next.js app (src/app routes, src/components, src/lib/api centralized API client)
 docs/       architecture, auth, database, storage, write, read and roadmap
 docker-compose.yml   local PostgreSQL, Mailpit and backend

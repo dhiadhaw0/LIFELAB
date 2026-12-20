@@ -117,4 +117,15 @@ public interface ExperienceRepository extends JpaRepository<Experience, UUID>, J
 
         java.time.Instant getUpdatedAt();
     }
+
+    @Query("""
+            select e from Experience e
+             where e.ownerId = :owner and (
+                   lower(e.title) like :pattern escape '\\' or
+                   lower(e.description) like :pattern escape '\\' or
+                   lower(e.tips) like :pattern escape '\\' or
+                   lower(e.location) like :pattern escape '\\')
+             order by e.updatedAt desc, e.id desc
+            """)
+    List<Experience> searchOwn(@Param("owner") UUID owner, @Param("pattern") String pattern, Pageable pageable);
 }
