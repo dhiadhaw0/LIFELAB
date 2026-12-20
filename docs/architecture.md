@@ -55,6 +55,13 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - Listings that must keep undated or unrated rows last put the ordering inside the `Specification` (`ExperienceSpecifications.orderedBy`): Spring Data does not support null precedence on criteria queries.
 - `StarRating` moved to `components/common` (Read re-exports it) next to `ProgressBar` and `MonthBars`.
 
+## Grow module (implemented, see [grow.md](grow.md))
+
+- Goals with steps, weekly objectives, habits with day logs, a journal of four kinds and a daily mood check-in. **Entirely private**: no visibility column, no public endpoint, another user's data is a 404.
+- Gentle by construction: a goal can be "let go" (never "failed"), habits only store days that were done, an open today never breaks a streak.
+- The client sends its local `today` (accepted within ±1 day of the server date); `GrowDates` centralises the date rules, and `GrowOverviewService` answers the Today page in one call.
+- `ModuleBoundaryTest` also forbids `grow..` from reaching into another module's `repository`/`entity` packages.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

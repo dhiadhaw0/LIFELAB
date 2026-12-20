@@ -1,20 +1,8 @@
 import type { Metadata } from "next";
-import { ModulePlaceholder } from "@/components/common/module-placeholder";
-import { NAV_ITEMS } from "@/lib/navigation";
+import { GrowHome } from "@/features/grow/components/grow-home";
 
-const item = NAV_ITEMS.find((i) => i.href === "/grow")!;
-export const metadata: Metadata = { title: item.label };
+export const metadata: Metadata = { title: "Grow" };
 
 export default function Page() {
-  return (
-    <ModulePlaceholder
-      item={item}
-      phase="Phase 2"
-      planned={[
-        "Goals, daily habits and weekly objectives",
-        "Mood and gratitude journals, private by default",
-        "Gentle progress tracking, with no pressure or guilt",
-      ]}
-    />
-  );
+  return <GrowHome />;
 }

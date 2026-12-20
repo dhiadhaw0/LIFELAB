@@ -9,8 +9,8 @@
 | 2b-2 | Read: library, progress, notes and quotes, reading lists, saved links, statistics | **Done** (see [read.md](read.md)) |
 | 2c-1 | Create: projects, steps, materials and tools, photos, gallery, dashboard | **Done** (see [create.md](create.md)) |
 | 2c-2 | Explore: experiences, places, trips, wishlist, photos, gallery, public page | **Done** (see [explore.md](explore.md)) |
-| 2c-3 | Grow: goals, habits, reflections, mood and gratitude journals | **Next** |
-| 2d | My Life Journey (event-driven timeline, monthly/yearly recaps) | Planned |
+| 2c-3 | Grow: goals, habits, weekly objectives, journal, mood | **Done** (see [grow.md](grow.md)) |
+| 2d | My Life Journey (event-driven timeline, monthly/yearly recaps) | **Next** |
 | 3 | Connect: public profiles, follow, like, comment, bookmark, feed, notifications, reports | Planned |
 | 4 | Advanced: search, statistics, Idea Box, challenges, optional AI assistant | Planned |
 | 5 | Quality: e2e coverage, accessibility, performance and security review, deployment docs | Planned |
