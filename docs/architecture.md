@@ -28,12 +28,18 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - `FileStorage` interface with a local-filesystem implementation (default) and an S3-compatible one (S3, Cloudflare R2, MinIO) selected by `lifelab.storage.type`.
 - Uploads are validated by content, re-encoded, stripped of metadata and stored under server-generated keys. Files are served through the API, which enforces visibility; storage paths are never exposed.
 
+## Write module (implemented, see [write.md](write.md))
+
+- Articles and private journal entries in one `posts` table; Markdown content, rendered without raw HTML.
+- Optimistic locking on every save; published articles are readable anonymously at `GET /posts/{id}`, everything else is a 404.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).
 - One API client (`src/lib/api/client.ts`): same-origin, credentials included, CSRF header, single-flight refresh on 401 with one retry, errors normalised to `ApiError`.
 - `src/lib/navigation.ts` is the single source of truth for sidebar, mobile nav and dashboard shortcuts.
 - `features/settings` (profile, avatar, password, account deletion) follows the `features/auth` layout: `api.ts`, `hooks.ts`, `schemas.ts`, `components/`.
+- `features/write` holds the editor (autosave hook, Markdown formatting helpers, cover and tag inputs), the list and the dashboard card. `app/p/[id]` is the public, server-rendered article page; `components/common/markdown.tsx` is the only place Markdown is rendered.
 - Placeholder pages for unbuilt modules say so explicitly and show no fake data.
 - Next.js `cacheComponents` is **off**: the app is private, per-user and client-driven, so it would add constraints for no gain.
 

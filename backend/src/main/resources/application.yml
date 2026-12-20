@@ -93,6 +93,7 @@ lifelab:
       - { path: /api/v1/auth/change-password, limit: 10, window: 1h }
       - { path: /api/v1/users/me/avatar, limit: 20, window: 1h }
       - { path: /api/v1/files, limit: 100, window: 1h }
+      - { path: /api/v1/posts, limit: 120, window: 1h }
       - { path: /api/v1/users/me, limit: 60, window: 1h }
   storage:
     type: ${STORAGE_TYPE:local}

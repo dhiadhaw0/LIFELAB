@@ -43,7 +43,7 @@ test("signed-out visitors are sent to log in and returned afterwards", async ({ 
   await page.getByLabel("Password").fill(PASSWORD);
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page).toHaveURL(/\/write$/);
-  await expect(page.getByRole("heading", { level: 1, name: "Write" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Your writing" })).toBeVisible();
 });
 
 test("full journey: register, confirm, log in, stay signed in on reload, log out", async ({ page, request, isMobile }, info) => {

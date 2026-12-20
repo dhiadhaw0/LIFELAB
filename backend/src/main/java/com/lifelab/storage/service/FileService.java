@@ -110,6 +110,14 @@ public class FileService {
         return repository.findByIdAndOwnerId(fileId, ownerId).orElseThrow(() -> ResourceNotFoundException.of("File"));
     }
 
+    /** Like {@link #requireOwned} but also checks what the file was uploaded for (a cover is not an avatar). */
+    public void requireOwnedWithPurpose(UUID ownerId, UUID fileId, FilePurpose purpose) {
+        if (requireOwned(ownerId, fileId).getPurpose() != purpose) {
+            throw new com.lifelab.common.exception.BadRequestException(
+                    com.lifelab.common.exception.ErrorCode.INVALID_FILE, "That file cannot be used here");
+        }
+    }
+
     /**
      * Opens a file for reading. A missing file and a file the viewer may not see are indistinguishable (404).
      *

@@ -59,6 +59,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .body(problem(HttpStatus.CONFLICT, ErrorCode.CONFLICT, "The request conflicts with existing data"));
     }
 
+    /** A stale {@code version} lost the race against another save (second tab, autosave vs. manual save). */
+    @ExceptionHandler(org.springframework.orm.ObjectOptimisticLockingFailureException.class)
+    ResponseEntity<Object> handleOptimisticLock(org.springframework.orm.ObjectOptimisticLockingFailureException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem(HttpStatus.CONFLICT, ErrorCode.CONFLICT,
+                "This was changed somewhere else. Reload to see the latest version."));
+    }
+
     @ExceptionHandler(Exception.class)
     ResponseEntity<Object> handleUnexpected(Exception ex) {
         log.error("Unhandled exception", ex);

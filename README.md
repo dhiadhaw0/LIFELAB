@@ -87,7 +87,7 @@ cd frontend && npm run lint && npm run typecheck
 ```
 backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,journey,notification,storage})
 frontend/   Next.js app (src/app routes, src/components, src/lib/api centralized API client)
-docs/       architecture, auth, database, storage and roadmap
+docs/       architecture, auth, database, storage, write and roadmap
 docker-compose.yml   local PostgreSQL, Mailpit and backend
 ```
 

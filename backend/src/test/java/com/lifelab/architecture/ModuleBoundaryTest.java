@@ -21,6 +21,16 @@ class ModuleBoundaryTest {
                             "com.lifelab.grow..", "com.lifelab.connect..", "com.lifelab.journey..",
                             "com.lifelab.notification..", "com.lifelab.storage..");
 
+    /** Feature modules talk to other modules only through their services and DTOs, never their persistence. */
+    @ArchTest
+    static final ArchRule feature_modules_do_not_reach_into_other_modules_persistence =
+            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..")
+                    .should().dependOnClassesThat().resideInAnyPackage(
+                            "com.lifelab.user.repository..", "com.lifelab.user.entity..",
+                            "com.lifelab.storage.repository..", "com.lifelab.storage.entity..",
+                            "com.lifelab.auth.repository..", "com.lifelab.auth.entity..")
+                    .allowEmptyShould(true);
+
     @ArchTest
     static final ArchRule controllers_do_not_touch_repositories_or_entities_directly =
             noClasses().that().resideInAPackage("..controller..")

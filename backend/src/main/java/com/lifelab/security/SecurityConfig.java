@@ -73,6 +73,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         // Visibility (public vs private) is enforced per file in FileService; private files 404.
                         .requestMatchers(HttpMethod.GET, "/api/v1/files/*").permitAll()
+                        // Published articles are public; the service answers 404 for everything else.
+                        // The id pattern keeps /posts/stats, /posts/tags etc. behind authentication.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/posts/{id:[0-9a-fA-F\\-]{36}}").permitAll()
                         .anyRequest().authenticated());
         return http.build();
     }
