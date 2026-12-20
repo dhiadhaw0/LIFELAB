@@ -83,6 +83,10 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 
 - A private content module (Idea Box, challenges). It joins search and statistics through the same `common` seams as the other content modules and is not on My Life Journey (documented limitation).
 
+## Assistant (implemented, optional, see [assistant.md](assistant.md))
+
+- Off unless configured. It depends on no other module (ArchUnit-enforced both ways) and sees only the text a person submits, with per-request consent. The model provider sits behind `AssistantClient`. Nothing it receives or returns is stored or logged; only a daily counter is kept.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

@@ -19,7 +19,7 @@ class ModuleBoundaryTest {
                             "com.lifelab.auth..", "com.lifelab.user..", "com.lifelab.write..",
                             "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
                             "com.lifelab.grow..", "com.lifelab.inspire..", "com.lifelab.connect..", "com.lifelab.journey..",
-                            "com.lifelab.notification..", "com.lifelab.storage..", "com.lifelab.search..", "com.lifelab.stats..");
+                            "com.lifelab.notification..", "com.lifelab.storage..", "com.lifelab.search..", "com.lifelab.stats..", "com.lifelab.assistant..");
 
     /** Feature modules talk to other modules only through their services and DTOs, never their persistence. */
     @ArchTest
@@ -72,6 +72,22 @@ class ModuleBoundaryTest {
             noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
                     "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.inspire..", "com.lifelab.journey..", "com.lifelab.connect..")
                     .should().dependOnClassesThat().resideInAnyPackage("com.lifelab.search..", "com.lifelab.stats..")
+                    .allowEmptyShould(true);
+
+    /** The assistant sees only the text a person submits: it knows no content module, and no module knows it. */
+    @ArchTest
+    static final ArchRule assistant_knows_no_other_feature_module =
+            noClasses().that().resideInAPackage("com.lifelab.assistant..")
+                    .should().dependOnClassesThat().resideInAnyPackage(
+                            "com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
+                            "com.lifelab.grow..", "com.lifelab.inspire..", "com.lifelab.journey..", "com.lifelab.connect..",
+                            "com.lifelab.search..", "com.lifelab.stats..", "com.lifelab.user..", "com.lifelab.storage..")
+                    .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule no_module_depends_on_assistant =
+            noClasses().that().resideOutsideOfPackages("com.lifelab.assistant..")
+                    .should().dependOnClassesThat().resideInAPackage("com.lifelab.assistant..")
                     .allowEmptyShould(true);
 
     @ArchTest

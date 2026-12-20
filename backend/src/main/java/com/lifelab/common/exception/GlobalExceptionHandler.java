@@ -36,6 +36,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .body(problem(ex.getStatus(), ex.getCode(), ex.getMessage()));
     }
 
+    /** A limit hit inside a service (not by the request filter) still tells the client when to come back. */
+    @ExceptionHandler(TooManyRequestsException.class)
+    ResponseEntity<Object> handleTooMany(TooManyRequestsException ex) {
+        return ResponseEntity.status(ex.getStatus())
+                .header(org.springframework.http.HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()))
+                .body(problem(ex.getStatus(), ex.getCode(), ex.getMessage()));
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     ResponseEntity<Object> handleAccessDenied(AccessDeniedException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)

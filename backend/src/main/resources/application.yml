@@ -105,6 +105,7 @@ lifelab:
       - { path: /api/v1/journal, limit: 400, window: 1h }
       - { path: /api/v1/ideas, limit: 300, window: 1h }
       - { path: /api/v1/challenges, limit: 100, window: 1h }
+      - { path: /api/v1/assistant/suggestions, limit: 30, window: 1h }
       - { path: /api/v1/journey/moments, limit: 200, window: 1h }
       - { path: /api/v1/follows, limit: 120, window: 1h }
       - { path: /api/v1/likes, limit: 300, window: 1h }
@@ -123,3 +124,15 @@ lifelab:
       access-key: ${S3_ACCESS_KEY:}
       secret-key: ${S3_SECRET_KEY:}
       path-style: ${S3_PATH_STYLE:true}
+  # Optional AI assistant. Off unless explicitly enabled AND given a key. It never reads anyone's data by itself: it only
+  # sees the text a person submits, with their consent, in that one request. Nothing is stored or logged.
+  assistant:
+    enabled: ${ASSISTANT_ENABLED:false}
+    provider-name: ${ASSISTANT_PROVIDER_NAME:Anthropic}
+    base-url: ${ASSISTANT_BASE_URL:https://api.anthropic.com}
+    api-key: ${ASSISTANT_API_KEY:}
+    model: ${ASSISTANT_MODEL:claude-haiku-5-5}
+    max-input-chars: ${ASSISTANT_MAX_INPUT_CHARS:4000}
+    max-output-tokens: ${ASSISTANT_MAX_OUTPUT_TOKENS:600}
+    timeout: ${ASSISTANT_TIMEOUT:30s}
+    daily-limit: ${ASSISTANT_DAILY_LIMIT:20}
