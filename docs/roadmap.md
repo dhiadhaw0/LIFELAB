@@ -3,8 +3,8 @@
 | Phase | Slice | Status |
 |---|---|---|
 | 1a | Foundation: monorepo, Spring Boot skeleton, Flyway, Docker Compose, error handling, OpenAPI, Next.js shell and design system | **Done** |
-| 1b | Auth: register, email verification, login, refresh rotation, logout, forgot/reset password, RBAC, rate limiting, CSRF, auth pages | Next |
-| 2a | Profile, storage abstraction and uploads, personalised dashboard | Planned |
+| 1b | Auth: register, email verification, login, refresh rotation, logout, forgot/reset password, RBAC, rate limiting, CSRF, auth pages | **Done** (see [auth.md](auth.md)) |
+| 2a | Profile, storage abstraction and uploads, personalised dashboard | Next |
 | 2b | Write, then Read | Planned |
 | 2c | Create, then Explore, then Grow | Planned |
 | 2d | My Life Journey (event-driven timeline, monthly/yearly recaps) | Planned |

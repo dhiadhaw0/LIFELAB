@@ -9,9 +9,17 @@ springdoc:
     enabled: ${API_DOCS_ENABLED:false}
   swagger-ui:
     enabled: ${API_DOCS_ENABLED:false}
+server:
+  # Trust the reverse proxy's X-Forwarded-* so rate limiting sees the real client address.
+  # Only enable when the app is reachable exclusively through that proxy.
+  forward-headers-strategy: native
 lifelab:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS}
+  auth:
+    jwt-secret: ${JWT_SECRET}
+    cookie-secure: true
+    frontend-url: ${FRONTEND_URL}
 logging:
   level:
     root: INFO

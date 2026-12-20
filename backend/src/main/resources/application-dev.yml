@@ -1,6 +1,11 @@
 spring:
   datasource:
     password: ${DB_PASSWORD:lifelab_dev}
+lifelab:
+  auth:
+    # DEVELOPMENT ONLY. Never reuse: production requires JWT_SECRET from the environment.
+    jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+    cookie-secure: ${COOKIE_SECURE:false}   # plain http://localhost
 logging:
   level:
     com.lifelab: DEBUG

@@ -12,9 +12,14 @@ export default function LandingPage() {
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 sm:px-10">
       <header className="flex items-center justify-between py-6">
         <Logo href="/" />
-        <Link href="/dashboard" className={cn(buttonVariants({ variant: "outline" }), "h-9 px-4")}>
-          Open workspace
-        </Link>
+        <nav aria-label="Account" className="flex items-center gap-2">
+          <Link href="/login" className={cn(buttonVariants({ variant: "ghost" }), "h-9 px-4")}>
+            Log in
+          </Link>
+          <Link href="/register" className={cn(buttonVariants({ variant: "outline" }), "h-9 px-4")}>
+            Sign up
+          </Link>
+        </nav>
       </header>
 
       <main id="main" className="flex-1">
@@ -30,7 +35,7 @@ export default function LandingPage() {
             community to share it with when you choose to.
           </p>
           <div className="mt-9">
-            <Link href="/dashboard" className={cn(buttonVariants(), "h-11 gap-2 px-6 text-base")}>
+            <Link href="/register" className={cn(buttonVariants(), "h-11 gap-2 px-6 text-base")}>
               Start your journey <ArrowRight aria-hidden />
             </Link>
           </div>

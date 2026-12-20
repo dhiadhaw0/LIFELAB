@@ -1,6 +1,7 @@
 "use client";
 
 import { NAV_ITEMS } from "@/lib/navigation";
+import { UserMenu } from "@/features/auth/components/user-menu";
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
 
@@ -18,8 +19,9 @@ export function Sidebar() {
           <NavLink key={item.href} item={item} />
         ))}
       </nav>
-      <nav aria-label="Account" className="border-t border-sidebar-border pt-3">
+      <nav aria-label="Account" className="space-y-3 border-t border-sidebar-border pt-3">
         <NavLink item={settings} />
+        <UserMenu />
       </nav>
     </aside>
   );

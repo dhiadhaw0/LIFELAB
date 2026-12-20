@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { isApiError } from "@/lib/api/errors";
+import { SessionExpiry } from "./session-expiry";
 
 export function QueryProvider({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -18,5 +19,10 @@ export function QueryProvider({ children }: { children: ReactNode }) {
         },
       }),
   );
-  return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
+  return (
+    <QueryClientProvider client={client}>
+      <SessionExpiry />
+      {children}
+    </QueryClientProvider>
+  );
 }

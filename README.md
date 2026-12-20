@@ -10,8 +10,8 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Phase 1a (foundation) is done. Authentication is Phase 1b; the product modules follow.
-> See [docs/architecture.md](docs/architecture.md) for decisions and [docs/roadmap.md](docs/roadmap.md) for progress.
+> **Status:** Phases 1a (foundation) and 1b (authentication) are done; the product modules follow.
+> See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites
 
@@ -35,6 +35,7 @@ npm run dev                     # http://localhost:3000  (proxies /api/v1/* to t
 ```
 
 Everything in containers instead: `docker compose up --build` (backend only; run the frontend with `npm run dev`).
+Sign up at http://localhost:3000/register; the confirmation e-mail appears in Mailpit at http://localhost:8025.
 
 ### Configuration
 
@@ -46,6 +47,11 @@ Defaults work out of the box for development. To override, copy `.env.example` t
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | backend | local compose database (**required, no defaults, in `prod`**) |
 | `CORS_ALLOWED_ORIGINS` | backend | `http://localhost:3000` |
 | `SPRING_PROFILES_ACTIVE` | backend | `dev` (`test` for tests, `prod` in the Docker image) |
+| `JWT_SECRET` | backend | dev-only default in `dev`/`test`; **required (>= 32 chars) in `prod`** |
+| `COOKIE_SECURE` | backend | `false` in `dev`, `true` otherwise |
+| `FRONTEND_URL` | backend | `http://localhost:3000` (used in e-mail links) |
+| `MAIL_HOST/PORT/USERNAME/PASSWORD` | backend | Mailpit on `localhost:1025` |
+| `RATE_LIMIT_ENABLED` | backend | `true` |
 | `API_DOCS_ENABLED` | backend (prod) | `false` |
 | `BACKEND_URL` | frontend (server side) | `http://localhost:8080` |
 
@@ -63,7 +69,13 @@ migration. Never edit an applied migration; add a new one.
 cd backend  && ./mvnw test          # unit + integration (Testcontainers starts its own PostgreSQL; Docker must be running)
 cd frontend && npm test             # Vitest + React Testing Library
 cd frontend && npx playwright install chromium   # once
-cd frontend && npx playwright test  # e2e (builds and starts the app; set E2E_BACKEND=1 with the backend up for proxy tests)
+cd frontend && npx playwright test  # e2e without a backend: public pages only
+
+# Full auth e2e (real backend + Mailpit). Start the stack first:
+#   docker compose up -d db mailpit
+#   RATE_LIMIT_ENABLED=false ./mvnw spring-boot:run        (in backend/)
+#   npm run build && npm run start                          (in frontend/)
+E2E_BACKEND=1 npx playwright test
 cd frontend && npm run lint && npm run typecheck
 ```
 

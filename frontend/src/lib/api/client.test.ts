@@ -24,7 +24,7 @@ describe("api client", () => {
     __resetApiClientForTests();
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);
-    document.cookie = "XSRF-TOKEN=; Max-Age=0";
+    document.cookie = "XSRF-TOKEN=default-token";
   });
   afterEach(() => vi.unstubAllGlobals());
 
@@ -34,7 +34,7 @@ describe("api client", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("/api/v1/posts?page=0&status=DRAFT");
     expect(init.credentials).toBe("include");
-    expect(init.headers["X-XSRF-TOKEN"]).toBeUndefined();
+    expect(init.headers["X-XSRF-TOKEN"]).toBeUndefined(); // GET requests never carry it
   });
 
   it("echoes the CSRF cookie on state-changing requests only", async () => {
@@ -47,6 +47,20 @@ describe("api client", () => {
     expect(init.body).toBe(JSON.stringify({ title: "Hello" }));
   });
 
+  it("fetches a CSRF cookie first when a state-changing call is the first request", async () => {
+    document.cookie = "XSRF-TOKEN=; Max-Age=0";
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url === "/api/v1/auth/csrf") {
+        document.cookie = "XSRF-TOKEN=fresh";
+        return json(204);
+      }
+      return json(200, {});
+    });
+    await api.post("/auth/login", { email: "a@b.c", password: "x" });
+    expect(fetchMock.mock.calls.map((c) => c[0])).toEqual(["/api/v1/auth/csrf", "/api/v1/auth/login"]);
+    expect(fetchMock.mock.calls[1][1].headers["X-XSRF-TOKEN"]).toBe("fresh");
+  });
+
   it("does not force a JSON content type for FormData uploads", async () => {
     fetchMock.mockResolvedValue(json(201, {}));
     await api.post("/files", new FormData());
@@ -56,6 +70,11 @@ describe("api client", () => {
   it("returns undefined for 204 responses", async () => {
     fetchMock.mockResolvedValue(json(204));
     await expect(api.delete("/posts/1")).resolves.toBeUndefined();
+  });
+
+  it("returns undefined for a bodiless 202 Accepted instead of failing to parse JSON", async () => {
+    fetchMock.mockResolvedValue(new Response(null, { status: 202 }));
+    await expect(api.post("/auth/register", {})).resolves.toBeUndefined();
   });
 
   it("normalises problem+json errors including field errors", async () => {

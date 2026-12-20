@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Compass, Hammer, Lightbulb, ListChecks, PenLine, Route, Sprout } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
-import { PageHeader } from "@/components/common/page-header";
+import { DashboardGreeting } from "@/features/auth/components/dashboard-greeting";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -36,11 +36,7 @@ const SECTIONS = [
 export default function DashboardPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Welcome back"
-        title="What would you like to do today?"
-        description="Pick up where you left off, or start something new."
-      />
+      <DashboardGreeting />
 
       <section aria-label="Quick actions" className="mb-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {SHORTCUTS.map(({ href, label, hint, icon: Icon }) => (

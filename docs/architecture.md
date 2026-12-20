@@ -14,18 +14,18 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - **Schema:** Flyway only; Hibernate `ddl-auto: validate`. `V1` provides `citext` and a `set_updated_at()` trigger function.
 - **Docs:** OpenAPI at `/v3/api-docs`, Swagger UI at `/swagger-ui.html` (disabled in `prod` unless `API_DOCS_ENABLED=true`).
 
-## Authentication strategy (implemented in Phase 1b)
+## Authentication strategy (implemented, see [auth.md](auth.md))
 
 - Access token: short-lived JWT in an HttpOnly, Secure, SameSite=Lax cookie.
 - Refresh token: opaque random value, stored **hashed**, rotated on every use, reuse of a rotated token revokes the whole family; cleared on logout.
 - CSRF: double-submit cookie (`XSRF-TOKEN` readable by JS, echoed in `X-XSRF-TOKEN`).
 - Nothing sensitive is kept in `localStorage`.
 - The browser only talks to the Next.js origin. `/api/v1/*` is rewritten to Spring Boot, so cookies are first-party in every environment. Production needs the frontend and API reachable through the same site (the rewrite) or sibling subdomains.
-- *Current state (1a):* the security chain is stateless and deny-by-default (only health, API docs and CORS preflight are open); CSRF is intentionally disabled until 1b because there are no state-changing endpoints yet.
+- Implemented in Phase 1b with the properties above; limitations are listed in auth.md.
 
 ## Frontend
 
-- App Router route groups: `(marketing)` landing, `(app)` authenticated shell. The auth guard is added in `(app)/layout.tsx` in 1b.
+- App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).
 - One API client (`src/lib/api/client.ts`): same-origin, credentials included, CSRF header, single-flight refresh on 401 with one retry, errors normalised to `ApiError`.
 - `src/lib/navigation.ts` is the single source of truth for sidebar, mobile nav and dashboard shortcuts.
 - Placeholder pages for unbuilt modules say so explicitly and show no fake data.

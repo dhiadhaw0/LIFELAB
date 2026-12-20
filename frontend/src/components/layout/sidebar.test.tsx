@@ -5,6 +5,8 @@ import { Sidebar } from "./sidebar";
 
 const pathname = vi.hoisted(() => ({ value: "/dashboard" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.value }));
+// The user menu needs a session; it has its own tests.
+vi.mock("@/features/auth/components/user-menu", () => ({ UserMenu: () => null }));
 
 describe("Sidebar", () => {
   it("lists every section from the navigation model", () => {

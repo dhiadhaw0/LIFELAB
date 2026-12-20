@@ -1,6 +1,10 @@
 package com.lifelab.security;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lifelab.config.AppProperties;
+import com.lifelab.config.AuthProperties;
+import com.lifelab.config.RateLimitProperties;
+import java.time.Clock;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,14 +17,17 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.www.BasicAuthenticationFilter;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * Phase 1a baseline: stateless, deny-by-default. Only health, API docs and CORS preflight are open.
- * JWT cookie authentication and CSRF double-submit protection are added in Phase 1b together with
- * the first state-changing endpoints.
+ * Stateless, deny-by-default. Authentication = HttpOnly JWT cookie; CSRF = double-submit cookie.
+ * See docs/auth.md for the full strategy.
  */
 @Configuration
 @EnableMethodSecurity
@@ -29,12 +36,23 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
+            JwtService jwtService,
+            AuthProperties authProps,
+            RateLimitProperties rateLimitProps,
+            ObjectMapper objectMapper,
+            Clock clock,
             ProblemAuthenticationEntryPoint entryPoint,
             ProblemAccessDeniedHandler deniedHandler) throws Exception {
+
+        CookieCsrfTokenRepository csrfRepo = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        csrfRepo.setCookieCustomizer(c -> c.sameSite("Lax").secure(authProps.cookieSecure()).path("/"));
+
         http
                 .cors(Customizer.withDefaults())
-                // Disabled ONLY until Phase 1b, which introduces cookie auth + CSRF token repository.
-                .csrf(AbstractHttpConfigurer::disable)
+                .csrf(csrf -> csrf
+                        .csrfTokenRepository(csrfRepo)
+                        // Plain (non-XOR) handler: the SPA copies the cookie value into X-XSRF-TOKEN.
+                        .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
@@ -42,14 +60,21 @@ public class SecurityConfig {
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(entryPoint)
                         .accessDeniedHandler(deniedHandler))
+                .addFilterBefore(
+                        new RateLimitFilter(rateLimitProps, new RateLimiter(clock), objectMapper),
+                        UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers("/api/v1/auth/**").permitAll()
                         .anyRequest().authenticated());
         return http.build();
     }
 
+    /** Cost 12 (~250 ms): a deliberate brake on offline guessing. */
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder(12);
@@ -61,7 +86,7 @@ public class SecurityConfig {
         cfg.setAllowedOrigins(props.cors().allowedOrigins());
         cfg.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         cfg.setAllowedHeaders(List.of("Content-Type", "Accept", "X-XSRF-TOKEN"));
-        cfg.setAllowCredentials(true); // required for HttpOnly cookie auth
+        cfg.setAllowCredentials(true);
         cfg.setMaxAge(3600L);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", cfg);

@@ -25,6 +25,7 @@ type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 let onSessionExpired: (() => void) | null = null;
 let refreshInFlight: Promise<boolean> | null = null;
+let csrfInFlight: Promise<void> | null = null;
 
 /** Register a callback (e.g. redirect to /login) fired when the session cannot be refreshed. */
 export function setSessionExpiredHandler(handler: (() => void) | null) {
@@ -35,6 +36,21 @@ function readCookie(name: string): string | null {
   if (typeof document === "undefined") return null;
   const match = document.cookie.split("; ").find((c) => c.startsWith(`${name}=`));
   return match ? decodeURIComponent(match.slice(name.length + 1)) : null;
+}
+
+/**
+ * The server issues the XSRF-TOKEN cookie on every response, so it normally exists already. If a
+ * state-changing call is the very first request (cookie missing), fetch one before sending it.
+ */
+function ensureCsrfCookie(): Promise<void> {
+  if (typeof document === "undefined" || readCookie("XSRF-TOKEN")) return Promise.resolve();
+  csrfInFlight ??= fetch(`${API_PREFIX}/auth/csrf`, { credentials: "include" })
+    .then(() => undefined)
+    .catch(() => undefined)
+    .finally(() => {
+      csrfInFlight = null;
+    });
+  return csrfInFlight;
 }
 
 function buildUrl(path: string, query?: Query) {
@@ -60,6 +76,7 @@ async function send(method: Method, path: string, opts: RequestOptions): Promise
   }
 
   if (method !== "GET") {
+    await ensureCsrfCookie();
     const csrf = readCookie("XSRF-TOKEN");
     if (csrf) headers["X-XSRF-TOKEN"] = csrf;
   }
@@ -120,8 +137,9 @@ async function request<T>(method: Method, path: string, opts: RequestOptions = {
   }
 
   if (!res.ok) throw await toApiError(res);
-  if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  // 204 and bodiless 2xx (e.g. 202 Accepted) carry no JSON; parsing them would throw.
+  const text = res.status === 204 ? "" : await res.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }
 
 export const api = {
@@ -138,5 +156,6 @@ export const api = {
 /** Test helper: reset module state between tests. */
 export function __resetApiClientForTests() {
   refreshInFlight = null;
+  csrfInFlight = null;
   onSessionExpired = null;
 }

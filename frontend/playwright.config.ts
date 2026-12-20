@@ -6,6 +6,7 @@ export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   reporter: [["list"]],
+  timeout: 60_000,
   use: { baseURL: `http://localhost:${PORT}`, trace: "on-first-retry" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

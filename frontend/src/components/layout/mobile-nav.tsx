@@ -7,6 +7,7 @@ import { Ellipsis } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { NAV_ITEMS, PRIMARY_MOBILE_HREFS, isActive } from "@/lib/navigation";
+import { UserMenu } from "@/features/auth/components/user-menu";
 import { NavLink } from "./nav-link";
 import { Logo } from "./logo";
 
@@ -65,6 +66,9 @@ export function MobileNav() {
               <NavLink key={item.href} item={item} onNavigate={() => setOpen(false)} />
             ))}
           </nav>
+          <div className="mt-4 border-t border-border px-2 pt-4">
+            <UserMenu />
+          </div>
         </SheetContent>
       </Sheet>
     </>

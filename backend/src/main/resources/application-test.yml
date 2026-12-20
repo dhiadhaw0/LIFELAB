@@ -1,7 +1,13 @@
-# Datasource is supplied by Testcontainers (see AbstractIntegrationTest).
+# Datasource is supplied by Testcontainers (see TestcontainersConfig).
 lifelab:
   cors:
     allowed-origins: http://localhost:3000
+  auth:
+    jwt-secret: test-only-secret-0123456789-abcdefghijklmnop
+    cookie-secure: false
+    frontend-url: http://localhost:3000
+  rate-limit:
+    enabled: false              # enabled explicitly by the tests that exercise it
 logging:
   level:
     com.lifelab: INFO
