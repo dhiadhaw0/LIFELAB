@@ -40,6 +40,12 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - `ModuleBoundaryTest` also forbids `read..` and `write..` from reaching into another module's `repository`/`entity` packages; they use the public services (`FileService`).
 - `features/read` follows the same layout as `features/write`; the Read pages are route-based (`/read`, `/read/{id}`, `/read/lists`, `/read/links`) under a shared sub-navigation.
 
+## Create module (implemented, see [create.md](create.md))
+
+- Projects with steps, materials and tools, photos and a cross-project gallery. `ProjectLifecycle` is the one place where status, progress (derived from the steps) and dates are tied together; database `CHECK` constraints back the same invariants. Everything is owner-scoped and another user's resource is a 404.
+- `ModuleBoundaryTest` also forbids `create..` from reaching into another module's `repository`/`entity` packages.
+- `features/create` follows the same layout as `features/read`. The generic pieces both modules use (`ProgressBar`, `MonthBars`, date and plural formatting) live in `components/common` and `lib/format`.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

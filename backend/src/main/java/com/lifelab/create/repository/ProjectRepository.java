@@ -1,0 +1,42 @@
+package com.lifelab.create.repository;
+
+import com.lifelab.create.entity.Project;
+import com.lifelab.create.model.ProjectStatus;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+public interface ProjectRepository extends JpaRepository<Project, UUID>, JpaSpecificationExecutor<Project> {
+
+    Optional<Project> findByIdAndOwnerId(UUID id, UUID ownerId);
+
+    boolean existsByCoverFileIdAndIdNot(UUID coverFileId, UUID id);
+
+    List<Project> findTop5ByOwnerIdAndStatusOrderByUpdatedAtDesc(UUID ownerId, ProjectStatus status);
+
+    @Query("select p.status as status, count(p) as count from Project p where p.ownerId = :owner group by p.status")
+    List<StatusCount> countByStatus(@Param("owner") UUID owner);
+
+    @Query("select p.completedOn from Project p where p.ownerId = :owner and p.status = com.lifelab.create.model.ProjectStatus.COMPLETED and p.completedOn >= :from")
+    List<LocalDate> completedSince(@Param("owner") UUID owner, @Param("from") LocalDate from);
+
+    @Query("select p.category as category, count(p) as count from Project p where p.ownerId = :owner and p.category is not null group by p.category order by count(p) desc, p.category")
+    List<CategoryCountRow> categoryCounts(@Param("owner") UUID owner);
+
+    interface StatusCount {
+        ProjectStatus getStatus();
+
+        long getCount();
+    }
+
+    interface CategoryCountRow {
+        String getCategory();
+
+        long getCount();
+    }
+}

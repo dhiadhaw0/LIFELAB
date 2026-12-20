@@ -24,7 +24,7 @@ class ModuleBoundaryTest {
     /** Feature modules talk to other modules only through their services and DTOs, never their persistence. */
     @ArchTest
     static final ArchRule feature_modules_do_not_reach_into_other_modules_persistence =
-            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..")
+            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "com.lifelab.user.repository..", "com.lifelab.user.entity..",
                             "com.lifelab.storage.repository..", "com.lifelab.storage.entity..",

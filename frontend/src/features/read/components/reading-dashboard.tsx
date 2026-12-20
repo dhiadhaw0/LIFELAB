@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { MonthBars } from "@/components/common/month-bars";
 import { Skeleton } from "@/components/ui/skeleton";
-import { monthLabel, plural } from "../format";
+import { plural } from "../format";
 import { useReadingStats } from "../hooks";
 import type { ReadingStats } from "../types";
 import { BookCover } from "./book-cover";
@@ -17,38 +18,9 @@ function Stat({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-/** Completed books per month as plain CSS bars, with a text table for assistive technology. */
+/** Completed books per month. */
 export function MonthlyBars({ months }: { months: ReadingStats["completedPerMonth"] }) {
-  const max = Math.max(1, ...months.map((m) => m.count));
-  const total = months.reduce((n, m) => n + m.count, 0);
-  return (
-    <figure aria-label="Books completed per month">
-      <div className="flex h-24 items-end gap-1.5" aria-hidden>
-        {months.map((m) => (
-          <div key={m.month} className="flex h-full flex-1 flex-col justify-end" title={`${monthLabel(m.month)}: ${m.count}`}>
-            <div
-              className={`w-full rounded-t-md ${m.count ? "bg-terracotta" : "bg-sand"}`}
-              style={{ height: m.count ? `${Math.max(8, (m.count / max) * 100)}%` : "4px" }}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex gap-1.5 text-[10px] text-muted-foreground" aria-hidden>
-        {months.map((m) => (
-          <span key={m.month} className="flex-1 text-center">
-            {monthLabel(m.month)}
-          </span>
-        ))}
-      </div>
-      <figcaption className="sr-only">
-        {plural(total, "book")} completed in the last 12 months.{" "}
-        {months
-          .filter((m) => m.count > 0)
-          .map((m) => `${monthLabel(m.month)}: ${m.count}`)
-          .join(", ")}
-      </figcaption>
-    </figure>
-  );
+  return <MonthBars months={months} label="Books completed per month" noun="book" />;
 }
 
 export function ReadingDashboard() {

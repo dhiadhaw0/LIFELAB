@@ -7,7 +7,9 @@
 | 2a | Profile, storage abstraction and uploads, change password, account deletion, dashboard profile card | **Done** (see [storage.md](storage.md)) |
 | 2b-1 | Write: articles, private journal, publishing, public reading page | **Done** (see [write.md](write.md)) |
 | 2b-2 | Read: library, progress, notes and quotes, reading lists, saved links, statistics | **Done** (see [read.md](read.md)) |
-| 2c | Create, then Explore, then Grow | **Next** |
+| 2c-1 | Create: projects, steps, materials and tools, photos, gallery, dashboard | **Done** (see [create.md](create.md)) |
+| 2c-2 | Explore: experiences, places, trips, wishlist | **Next** |
+| 2c-3 | Grow: goals, habits, reflections, mood and gratitude journals | Planned |
 | 2d | My Life Journey (event-driven timeline, monthly/yearly recaps) | Planned |
 | 3 | Connect: public profiles, follow, like, comment, bookmark, feed, notifications, reports | Planned |
 | 4 | Advanced: search, statistics, Idea Box, challenges, optional AI assistant | Planned |
