@@ -35,6 +35,7 @@ test("write an article: autosave, formatting, preview, and it survives a reload"
   await page.getByLabel("Content").evaluate((el: HTMLTextAreaElement) => el.setSelectionRange(6, 11));
   await page.getByRole("button", { name: /Bold/ }).click();
   await expect(page.getByLabel("Content")).toHaveValue("hello **world**");
+  await expect(page.getByRole("status")).toContainText("Unsaved changes");
   await waitSaved(page);
 
   await page.getByRole("button", { name: "Preview" }).click();
@@ -152,8 +153,8 @@ test("cover image: private while a draft, public with the published article, gon
   await expect(reader.page.locator("article img").first()).toBeVisible();
 
   await page.getByRole("button", { name: "Remove" }).click();
-  await waitSaved(page);
-  expect((await reader.page.request.get(src)).status()).toBe(404); // file deleted with the cover
+  await expect(page.getByRole("img", { name: "Current cover" })).toHaveCount(0);
+  await expect.poll(async () => (await reader.page.request.get(src)).status(), { timeout: 10_000 }).toBe(404); // file deleted with the cover
   await reader.ctx.close();
 });
 
