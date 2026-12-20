@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD:lifelab_dev}
+logging:
+  level:
+    com.lifelab: DEBUG

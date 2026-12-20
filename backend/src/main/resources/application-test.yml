@@ -1,0 +1,7 @@
+# Datasource is supplied by Testcontainers (see AbstractIntegrationTest).
+lifelab:
+  cors:
+    allowed-origins: http://localhost:3000
+logging:
+  level:
+    com.lifelab: INFO

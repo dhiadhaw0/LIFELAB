@@ -1,0 +1,17 @@
+# Every secret must come from the environment; there are deliberately no defaults here.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}
+lifelab:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+logging:
+  level:
+    root: INFO
