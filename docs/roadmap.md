@@ -13,6 +13,6 @@
 | 2d | My Life Journey: timeline derived from every module, own moments, monthly/yearly recaps | **Done** (see [journey.md](journey.md)) |
 | 3 | Connect: public profiles, follow, like, comment, bookmark, feed, notifications, reports | **Done** (see [connect.md](connect.md)) |
 | 4a | Advanced: global search, personal statistics | **Done** (see [search-and-stats.md](search-and-stats.md)) |
-| 4b | Advanced: Idea Box, creative challenges | **Next** |
-| 4c | Optional AI assistant | Planned (needs a decision on provider and privacy) |
+| 4b | Advanced: Idea Box, creative challenges | **Done** (see [inspire.md](inspire.md)) |
+| 4c | Optional AI assistant | **Next**, once decided (needs a decision on provider and privacy) |
 | 5 | Quality: e2e coverage, accessibility, performance and security review, deployment docs | Planned |

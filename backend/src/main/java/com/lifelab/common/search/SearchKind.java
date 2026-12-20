@@ -11,10 +11,12 @@ public enum SearchKind {
     PROJECT(Module.CREATE),
     EXPERIENCE(Module.EXPLORE),
     GOAL(Module.GROW),
-    GROW_ENTRY(Module.GROW);
+    GROW_ENTRY(Module.GROW),
+    IDEA(Module.INSPIRE),
+    CHALLENGE(Module.INSPIRE);
 
     public enum Module {
-        WRITE, READ, CREATE, EXPLORE, GROW
+        WRITE, READ, CREATE, EXPLORE, GROW, INSPIRE
     }
 
     private final Module module;

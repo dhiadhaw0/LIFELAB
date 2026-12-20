@@ -217,7 +217,7 @@ class SearchAndStatsApiTest extends AbstractIntegrationTest {
         JsonNode stats = read(ada, "/api/v1/stats");
         List<String> areas = new ArrayList<>();
         stats.get("sections").forEach(s -> areas.add(s.get("area").asText()));
-        assertThat(areas).containsExactly("WRITE", "READ", "CREATE", "EXPLORE", "GROW");
+        assertThat(areas).containsExactly("WRITE", "READ", "CREATE", "EXPLORE", "GROW", "INSPIRE");
         for (JsonNode section : stats.get("sections")) {
             assertThat(section.get("stats")).isNotEmpty();
             for (JsonNode stat : section.get("stats")) {

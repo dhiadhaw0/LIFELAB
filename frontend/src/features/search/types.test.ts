@@ -13,6 +13,8 @@ describe("resultHref", () => {
       ["EXPERIENCE", "/explore/x1"],
       ["GOAL", "/grow/goals/x1"],
       ["GROW_ENTRY", "/grow/journal"],
+      ["IDEA", "/inspire"],
+      ["CHALLENGE", "/inspire/challenges/x1"],
     ];
     for (const [kind, href] of cases) expect(resultHref({ kind, id })).toBe(href);
   });

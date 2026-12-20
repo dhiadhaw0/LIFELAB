@@ -1,5 +1,5 @@
 /** Mirrors com.lifelab.search.dto.SearchResult and common.search.SearchKind on the backend. Null fields are omitted. */
-export type SearchModule = "WRITE" | "READ" | "CREATE" | "EXPLORE" | "GROW";
+export type SearchModule = "WRITE" | "READ" | "CREATE" | "EXPLORE" | "GROW" | "INSPIRE";
 export type SearchKind =
   | "ARTICLE"
   | "JOURNAL_ENTRY"
@@ -10,7 +10,9 @@ export type SearchKind =
   | "PROJECT"
   | "EXPERIENCE"
   | "GOAL"
-  | "GROW_ENTRY";
+  | "GROW_ENTRY"
+  | "IDEA"
+  | "CHALLENGE";
 
 export type SearchResult = {
   module: SearchModule;
@@ -30,6 +32,7 @@ export const SEARCH_MODULE_LABEL: Record<SearchModule, string> = {
   CREATE: "Create",
   EXPLORE: "Explore",
   GROW: "Grow",
+  INSPIRE: "Inspire",
 };
 
 export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
@@ -43,6 +46,8 @@ export const SEARCH_KIND_LABEL: Record<SearchKind, string> = {
   EXPERIENCE: "Experience",
   GOAL: "Goal",
   GROW_ENTRY: "Reflection",
+  IDEA: "Idea",
+  CHALLENGE: "Challenge",
 };
 
 /** Where each result is opened in the app. Everything found is the searcher's own, so it opens in its module. */
@@ -66,5 +71,9 @@ export function resultHref(r: Pick<SearchResult, "kind" | "id" | "parentId">): s
       return `/grow/goals/${r.id}`;
     case "GROW_ENTRY":
       return "/grow/journal";
+    case "IDEA":
+      return "/inspire";
+    case "CHALLENGE":
+      return `/inspire/challenges/${r.id}`;
   }
 }

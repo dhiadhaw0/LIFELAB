@@ -1,5 +1,5 @@
 /** Mirrors com.lifelab.stats.dto.StatsResponse on the backend. */
-export type StatsArea = "WRITE" | "READ" | "CREATE" | "EXPLORE" | "GROW";
+export type StatsArea = "WRITE" | "READ" | "CREATE" | "EXPLORE" | "GROW" | "INSPIRE";
 
 export type Stat = { key: string; label: string; value: number; unit?: string };
 
@@ -11,6 +11,7 @@ export const AREA_LABEL: Record<StatsArea, string> = {
   CREATE: "Create",
   EXPLORE: "Explore",
   GROW: "Grow",
+  INSPIRE: "Inspire",
 };
 
 export const AREA_HREF: Record<StatsArea, string> = {
@@ -19,4 +20,5 @@ export const AREA_HREF: Record<StatsArea, string> = {
   CREATE: "/create",
   EXPLORE: "/explore",
   GROW: "/grow",
+  INSPIRE: "/inspire",
 };

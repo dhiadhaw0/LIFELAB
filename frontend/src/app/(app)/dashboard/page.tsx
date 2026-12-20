@@ -5,6 +5,7 @@ import { CommunityCard } from "@/features/connect/components/community-card";
 import { CurrentProjects } from "@/features/create/components/current-projects";
 import { RecentExperiences } from "@/features/explore/components/recent-experiences";
 import { GoalsInFocus } from "@/features/grow/components/goals-in-focus";
+import { InspireCard } from "@/features/inspire/components/inspire-card";
 import { RecentMoments } from "@/features/journey/components/recent-moments";
 import { CurrentlyReading } from "@/features/read/components/currently-reading";
 import { RecentPosts } from "@/features/write/components/recent-posts";
@@ -62,6 +63,8 @@ export default function DashboardPage() {
         <GoalsInFocus />
 
         <RecentMoments />
+
+        <InspireCard />
 
         <CommunityCard />
 

@@ -17,6 +17,7 @@ Hibernate only validates it (`ddl-auto: validate`), so a mismatch between an ent
 | V8 | Grow: `goals`, `goal_milestones`, `weekly_objectives`, `habits`, `habit_logs`, `journal_entries`, `mood_entries` |
 | V9 | Journey: `life_moments` |
 | V10 | Connect: `user_profiles.public_profile`, `follows`, `content_likes`, `bookmarks`, `comments`, `notifications`, `reports` |
+| V11 | Inspire: `ideas`, `challenges`, `challenge_days` |
 
 Further modules add their own migrations in the phase that implements them.
 
@@ -137,3 +138,4 @@ erDiagram
 - **Grow (V8):** all private, no visibility column, everything cascades from `users`. `CHECK`s back the service rules: goal progress 0 to 100, `(status = 'ACHIEVED') = (achieved_on IS NOT NULL)`, a step is done exactly when `done_at` is set, `UNIQUE (goal_id, position)`, an objective's `week_start` is a Monday (`isodow = 1`), habit `target_per_week` 1 to 7, `UNIQUE (habit_id, log_date)`, journal `minutes` only for an `ACTIVITY` (1 to 1440), mood 1 to 5 and `UNIQUE (owner_id, entry_date)`. See [grow.md](grow.md).
 - **Journey (V9):** only `life_moments` (a person's own timeline entries, cascading from `users`, title not blank). The timeline itself has no table: it is computed from the other modules' data. See [journey.md](journey.md).
 - **Connect (V10):** `user_profiles.public_profile` (default `false`, partial index on the public ones). `follows` has `UNIQUE (follower_id, followee_id)` and `CHECK (follower_id <> followee_id)`; `content_likes` and `bookmarks` have `UNIQUE (user_id, target_type, target_id)` and a target type of `ARTICLE` or `EXPERIENCE`; `comments.body` is 1 to 1000 characters and not blank. `notifications` has `CHECK (recipient_id <> actor_id)` and a unique partial index so a `FOLLOWED` or `LIKED` is stored once per (recipient, actor, target). `reports` has `CHECK ((status = 'OPEN') = (resolved_at IS NULL))` and a unique partial index allowing one open report per (reporter, target). Content targets have **no foreign key** (they live in other modules); user columns cascade. See [connect.md](connect.md).
+- **Inspire (V11):** `ideas` (`area` null or one of five, `status` NEW/EXPLORING/DONE/SHELVED, `pinned`, `@Version`), `challenges` (`total_days` 3 to 60, `status` ACTIVE/COMPLETED/LET_GO, `CHECK ((status = 'COMPLETED') = (completed_on IS NOT NULL))`) and `challenge_days` (`UNIQUE (challenge_id, day_number)`, note up to 500). All cascade with the owner. See [inspire.md](inspire.md).

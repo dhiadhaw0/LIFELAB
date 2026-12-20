@@ -1,6 +1,7 @@
 import {
   Compass,
   Hammer,
+  Lightbulb,
   BookOpen,
   LayoutDashboard,
   PenLine,
@@ -29,6 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/create", label: "Create", icon: Hammer, blurb: "Hands-on projects, step by step." },
   { href: "/explore", label: "Explore", icon: Compass, blurb: "Trips, places and experiences." },
   { href: "/grow", label: "Grow", icon: Sprout, blurb: "Goals, habits and reflections." },
+  { href: "/inspire", label: "Inspire", icon: Lightbulb, blurb: "Ideas to keep and small challenges to try." },
   { href: "/connect", label: "Connect", icon: Users, blurb: "People, sharing and discovery." },
   { href: "/journey", label: "My Life Journey", icon: Route, blurb: "Your timeline across everything." },
   { href: "/search", label: "Search", icon: Search, blurb: "Find anything you have written, read or planned." },

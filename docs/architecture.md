@@ -79,6 +79,10 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 
 - Computed on request through `common.search.SearchSource` and `common.stats.StatsSource`, implemented by each module; no index, no copy, owner-scoped. ArchUnit keeps `search..` and `stats..` independent of every content module.
 
+## Inspire (implemented, see [inspire.md](inspire.md))
+
+- A private content module (Idea Box, challenges). It joins search and statistics through the same `common` seams as the other content modules and is not on My Life Journey (documented limitation).
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).
