@@ -76,6 +76,8 @@ public class SecurityConfig {
                         // Published articles are public; the service answers 404 for everything else.
                         // The id pattern keeps /posts/stats, /posts/tags etc. behind authentication.
                         .requestMatchers(HttpMethod.GET, "/api/v1/posts/{id:[0-9a-fA-F\\-]{36}}").permitAll()
+                        // Likewise for public experiences (Explore); the service answers 404 unless it is public or yours.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/experiences/{id:[0-9a-fA-F\\-]{36}}").permitAll()
                         .anyRequest().authenticated());
         return http.build();
     }

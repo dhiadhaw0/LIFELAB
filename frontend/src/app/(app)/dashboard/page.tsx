@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookOpen, Compass, Hammer, Lightbulb, ListChecks, PenLine, Route, Sprout } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
 import { CurrentProjects } from "@/features/create/components/current-projects";
+import { RecentExperiences } from "@/features/explore/components/recent-experiences";
 import { CurrentlyReading } from "@/features/read/components/currently-reading";
 import { RecentPosts } from "@/features/write/components/recent-posts";
 import { ProfileSummary } from "@/features/settings/components/profile-summary";
@@ -30,7 +31,6 @@ const SUGGESTIONS = [
 
 const SECTIONS = [
   { title: "Personal goals", icon: ListChecks, empty: "Set a goal at your own pace.", href: "/grow" },
-  { title: "Recent experiences", icon: Compass, empty: "Document a place or experience.", href: "/explore" },
   { title: "Activity timeline", icon: Route, empty: "Meaningful moments will gather on your journey.", href: "/journey" },
 ];
 
@@ -61,6 +61,8 @@ export default function DashboardPage() {
         <CurrentlyReading />
 
         <CurrentProjects />
+
+        <RecentExperiences />
 
         {SECTIONS.map(({ title, icon: Icon, empty, href }) => (
           <Card key={title} className="rounded-3xl shadow-soft">

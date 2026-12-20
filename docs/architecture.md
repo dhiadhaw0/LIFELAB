@@ -46,6 +46,15 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - `ModuleBoundaryTest` also forbids `create..` from reaching into another module's `repository`/`entity` packages.
 - `features/create` follows the same layout as `features/read`. The generic pieces both modules use (`ProgressBar`, `MonthBars`, date and plural formatting) live in `components/common` and `lib/format`.
 
+## Explore module (implemented, see [explore.md](explore.md))
+
+- Experiences (places, activities, trips) with a status (wishlist, planned, visited), photos with a cover, a rating once visited, favourites and a cross-experience gallery. Owner-scoped; another user's private experience is a 404.
+- A second public read after Write: `GET /api/v1/experiences/{id}` is `permitAll`, answers only for a `PUBLIC` experience (or its owner) and keeps the photo files public or private in step with the experience. The public page is `app/x/[id]`, rendered on the server without credentials.
+- The map is optional and passive: a plain OpenStreetMap link built in the browser, no API call and no embed.
+- `ModuleBoundaryTest` also forbids `explore..` from reaching into another module's `repository`/`entity` packages.
+- Listings that must keep undated or unrated rows last put the ordering inside the `Specification` (`ExperienceSpecifications.orderedBy`): Spring Data does not support null precedence on criteria queries.
+- `StarRating` moved to `components/common` (Read re-exports it) next to `ProgressBar` and `MonthBars`.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).
