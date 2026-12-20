@@ -25,7 +25,8 @@ class ModuleBoundaryTest {
     @ArchTest
     static final ArchRule feature_modules_do_not_reach_into_other_modules_persistence =
             noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
-                    "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..")
+                    "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..", "com.lifelab.connect..",
+                    "com.lifelab.notification..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "com.lifelab.user.repository..", "com.lifelab.user.entity..",
                             "com.lifelab.storage.repository..", "com.lifelab.storage.entity..",
@@ -39,6 +40,22 @@ class ModuleBoundaryTest {
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
                             "com.lifelab.grow..", "com.lifelab.connect..")
+                    .allowEmptyShould(true);
+
+    /** Connect reads public content only through {@code common.connect.PublicContentSource}. */
+    @ArchTest
+    static final ArchRule connect_knows_no_content_module =
+            noClasses().that().resideInAnyPackage("com.lifelab.connect..", "com.lifelab.notification..")
+                    .should().dependOnClassesThat().resideInAnyPackage(
+                            "com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
+                            "com.lifelab.grow..", "com.lifelab.journey..")
+                    .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule no_content_module_depends_on_connect =
+            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
+                    "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..")
+                    .should().dependOnClassesThat().resideInAnyPackage("com.lifelab.connect..", "com.lifelab.notification..")
                     .allowEmptyShould(true);
 
     @ArchTest

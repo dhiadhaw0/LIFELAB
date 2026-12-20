@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Compass, Hammer, Lightbulb, PenLine, Sprout } from "lucide-react";
+import { CommunityCard } from "@/features/connect/components/community-card";
 import { CurrentProjects } from "@/features/create/components/current-projects";
 import { RecentExperiences } from "@/features/explore/components/recent-experiences";
 import { GoalsInFocus } from "@/features/grow/components/goals-in-focus";
@@ -61,6 +62,8 @@ export default function DashboardPage() {
         <GoalsInFocus />
 
         <RecentMoments />
+
+        <CommunityCard />
 
         <Card className="rounded-3xl shadow-soft md:col-span-2">
           <CardHeader>

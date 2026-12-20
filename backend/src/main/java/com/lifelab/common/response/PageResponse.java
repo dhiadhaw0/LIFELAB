@@ -13,6 +13,11 @@ public record PageResponse<T>(
         int totalPages,
         boolean last) {
 
+    /** The same page without the entries a mapper chose to drop (returned null); the totals are left as they were. */
+    public PageResponse<T> withoutNulls() {
+        return new PageResponse<>(items.stream().filter(java.util.Objects::nonNull).toList(), page, size, totalItems, totalPages, last);
+    }
+
     public static <E, T> PageResponse<T> from(Page<E> page, Function<E, T> mapper) {
         return new PageResponse<>(
                 page.getContent().stream().map(mapper).toList(),

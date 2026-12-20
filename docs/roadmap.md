@@ -11,6 +11,6 @@
 | 2c-2 | Explore: experiences, places, trips, wishlist, photos, gallery, public page | **Done** (see [explore.md](explore.md)) |
 | 2c-3 | Grow: goals, habits, weekly objectives, journal, mood | **Done** (see [grow.md](grow.md)) |
 | 2d | My Life Journey: timeline derived from every module, own moments, monthly/yearly recaps | **Done** (see [journey.md](journey.md)) |
-| 3 | Connect: public profiles, follow, like, comment, bookmark, feed, notifications, reports | **Next** |
-| 4 | Advanced: search, statistics, Idea Box, challenges, optional AI assistant | Planned |
+| 3 | Connect: public profiles, follow, like, comment, bookmark, feed, notifications, reports | **Done** (see [connect.md](connect.md)) |
+| 4 | Advanced: search, statistics, Idea Box, challenges, optional AI assistant | **Next** |
 | 5 | Quality: e2e coverage, accessibility, performance and security review, deployment docs | Planned |

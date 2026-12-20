@@ -4,6 +4,7 @@ import com.lifelab.common.exception.UnauthenticatedException;
 import com.lifelab.security.AuthCookies;
 import com.lifelab.security.AuthenticatedUser;
 import com.lifelab.user.dto.DeleteAccountRequest;
+import com.lifelab.user.dto.ProfileVisibilityRequest;
 import com.lifelab.user.dto.UpdateProfileRequest;
 import com.lifelab.user.dto.UserAccount;
 import com.lifelab.user.dto.UserResponse;
@@ -11,6 +12,7 @@ import com.lifelab.user.mapper.UserMapper;
 import com.lifelab.user.service.AccountService;
 import com.lifelab.user.service.ProfileService;
 import com.lifelab.user.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -61,6 +63,14 @@ public class UserController {
             @AuthenticationPrincipal AuthenticatedUser principal, @Valid @RequestBody UpdateProfileRequest request) {
         activeAccount(principal);
         return mapper.toResponse(profileService.update(principal.id(), request.displayName(), request.bio()));
+    }
+
+    @Operation(summary = "Make my profile public (people can find and follow me) or private again. Private by default")
+    @PutMapping("/me/visibility")
+    public UserResponse setVisibility(
+            @AuthenticationPrincipal AuthenticatedUser principal, @Valid @RequestBody ProfileVisibilityRequest request) {
+        activeAccount(principal);
+        return mapper.toResponse(userService.setPublicProfile(principal.id(), request.publicProfile()));
     }
 
     @PutMapping(path = "/me/avatar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

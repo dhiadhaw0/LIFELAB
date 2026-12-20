@@ -18,5 +18,6 @@ public record UserAccount(
         String displayName,
         String bio,
         UUID avatarFileId,
+        boolean publicProfile,
         Instant createdAt) {
 }

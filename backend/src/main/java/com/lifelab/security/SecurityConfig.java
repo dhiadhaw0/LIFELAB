@@ -78,6 +78,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/posts/{id:[0-9a-fA-F\\-]{36}}").permitAll()
                         // Likewise for public experiences (Explore); the service answers 404 unless it is public or yours.
                         .requestMatchers(HttpMethod.GET, "/api/v1/experiences/{id:[0-9a-fA-F\\-]{36}}").permitAll()
+                        // Public profiles and what their owners made public, and the comments on public content. The
+                        // services answer 404 for anything that is not public; the viewer is optional.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/profiles/{id:[0-9a-fA-F\\-]{36}}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/profiles/{id:[0-9a-fA-F\\-]{36}}/content").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/comments", "/api/v1/likes").permitAll()
                         .anyRequest().authenticated());
         return http.build();
     }

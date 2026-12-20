@@ -20,6 +20,7 @@ public interface UserMapper {
     @Mapping(target = "displayName", source = "profile.displayName")
     @Mapping(target = "bio", source = "profile.bio")
     @Mapping(target = "avatarFileId", source = "profile.avatarFileId")
+    @Mapping(target = "publicProfile", source = "profile.publicProfile")
     UserAccount toAccount(User user, UserProfile profile);
 
     @Mapping(target = "avatarUrl", expression = "java(FileUrls.of(account.avatarFileId()))")

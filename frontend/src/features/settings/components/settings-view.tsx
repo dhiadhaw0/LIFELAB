@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/features/auth/hooks";
+import { VisibilityToggle } from "@/features/connect/components/visibility-toggle";
 import { AvatarUploader } from "./avatar-uploader";
 import { DeleteAccount } from "./delete-account";
 import { PasswordForm } from "./password-form";
@@ -35,6 +36,9 @@ export function SettingsView() {
           <AvatarUploader user={user} />
           <ProfileForm user={user} />
         </div>
+      </Section>
+      <Section title="Privacy" description="Who can find you in Connect.">
+        <VisibilityToggle user={user} />
       </Section>
       <Section title="Account" description={`Signed in as ${user.email}.`}>
         <h3 className="mb-4 text-sm font-medium">Change password</h3>

@@ -104,6 +104,11 @@ lifelab:
       - { path: /api/v1/objectives, limit: 400, window: 1h }
       - { path: /api/v1/journal, limit: 400, window: 1h }
       - { path: /api/v1/journey/moments, limit: 200, window: 1h }
+      - { path: /api/v1/follows, limit: 120, window: 1h }
+      - { path: /api/v1/likes, limit: 300, window: 1h }
+      - { path: /api/v1/bookmarks, limit: 300, window: 1h }
+      - { path: /api/v1/comments, limit: 60, window: 1h }
+      - { path: /api/v1/reports, limit: 20, window: 1h }
       - { path: /api/v1/users/me, limit: 60, window: 1h }
   storage:
     type: ${STORAGE_TYPE:local}

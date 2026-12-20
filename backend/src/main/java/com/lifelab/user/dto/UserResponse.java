@@ -11,6 +11,7 @@ public record UserResponse(
         String displayName,
         String bio,
         String avatarUrl,
+        boolean publicProfile,
         boolean emailVerified,
         Set<String> roles,
         Instant createdAt) {

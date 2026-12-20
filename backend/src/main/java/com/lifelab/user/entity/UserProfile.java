@@ -32,6 +32,11 @@ public class UserProfile extends BaseEntity {
     @Column(name = "avatar_file_id")
     private UUID avatarFileId;
 
+    /** Opt-in: a profile is private until its owner makes it public. */
+    @Setter
+    @Column(name = "public_profile", nullable = false)
+    private boolean publicProfile;
+
     public UserProfile(UUID userId, String displayName) {
         this.userId = userId;
         this.displayName = displayName;

@@ -77,4 +77,44 @@ public interface ExperienceRepository extends JpaRepository<Experience, UUID>, J
 
         java.time.LocalDate getDay();
     }
+
+    @Query("""
+            select e.id as id, e.ownerId as ownerId, e.title as title, e.location as location, e.description as description,
+                   e.updatedAt as updatedAt
+              from Experience e where e.id = :id and e.visibility = com.lifelab.explore.model.Visibility.PUBLIC
+            """)
+    Optional<PublicRow> publicById(@Param("id") UUID id);
+
+    @Query("""
+            select e.id as id, e.ownerId as ownerId, e.title as title, e.location as location, e.description as description,
+                   e.updatedAt as updatedAt
+              from Experience e where e.id in :ids and e.visibility = com.lifelab.explore.model.Visibility.PUBLIC
+            """)
+    List<PublicRow> publicByIds(@Param("ids") java.util.Collection<UUID> ids);
+
+    @Query("""
+            select e.id as id, e.ownerId as ownerId, e.title as title, e.location as location, e.description as description,
+                   e.updatedAt as updatedAt
+              from Experience e
+             where e.ownerId in :owners and e.visibility = com.lifelab.explore.model.Visibility.PUBLIC
+             order by e.updatedAt desc, e.id desc
+            """)
+    List<PublicRow> publicByOwners(@Param("owners") java.util.Collection<UUID> owners, Pageable page);
+
+    @Query("select count(e) from Experience e where e.ownerId in :owners and e.visibility = com.lifelab.explore.model.Visibility.PUBLIC")
+    long countPublicByOwners(@Param("owners") java.util.Collection<UUID> owners);
+
+    interface PublicRow {
+        UUID getId();
+
+        UUID getOwnerId();
+
+        String getTitle();
+
+        String getLocation();
+
+        String getDescription();
+
+        java.time.Instant getUpdatedAt();
+    }
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Logo } from "@/components/layout/logo";
 import { UserAvatar } from "@/components/common/user-avatar";
+import { PublicEngagement } from "@/features/connect/components/public-engagement";
+import { PublicNav } from "@/features/connect/components/public-nav";
 import { ExperienceFacts } from "@/features/explore/components/experience-view";
 import type { Experience } from "@/features/explore/types";
 
@@ -43,9 +45,7 @@ export default async function PublicExperiencePage({ params }: { params: Promise
         <Link href="/" aria-label="LIFELAB home">
           <Logo />
         </Link>
-        <Link href="/login" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-          Log in
-        </Link>
+        <PublicNav />
       </header>
       <main className="mx-auto max-w-3xl px-6 pb-24">
         <article className="space-y-8">
@@ -75,6 +75,7 @@ export default async function PublicExperiencePage({ params }: { params: Promise
             </section>
           )}
         </article>
+        <PublicEngagement type="EXPERIENCE" id={e.id} authorId={e.author?.id} subject="this experience" />
       </main>
     </div>
   );

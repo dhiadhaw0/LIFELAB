@@ -10,7 +10,7 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules are done (see [docs/roadmap.md](docs/roadmap.md)). Connect follows.
+> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules and **Connect** are done (see [docs/roadmap.md](docs/roadmap.md)). Advanced features follow.
 > See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { isActive, type NavItem } from "@/lib/navigation";
+import { UnreadBadge } from "@/features/connect/components/unread-badge";
 
 export function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -23,6 +24,7 @@ export function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () =
     >
       <Icon className={cn("size-[18px]", active && "text-terracotta")} aria-hidden />
       {item.label}
+      {item.href === "/connect" && <UnreadBadge />}
     </Link>
   );
 }

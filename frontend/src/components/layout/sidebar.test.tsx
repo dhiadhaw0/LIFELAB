@@ -7,6 +7,8 @@ const pathname = vi.hoisted(() => ({ value: "/dashboard" }));
 vi.mock("next/navigation", () => ({ usePathname: () => pathname.value }));
 // The user menu needs a session; it has its own tests.
 vi.mock("@/features/auth/components/user-menu", () => ({ UserMenu: () => null }));
+// The unread badge asks the server; it has its own test.
+vi.mock("@/features/connect/components/unread-badge", () => ({ UnreadBadge: () => null }));
 
 describe("Sidebar", () => {
   it("lists every section from the navigation model", () => {

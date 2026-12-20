@@ -76,6 +76,13 @@ public class UserService {
         return mapper.toAccount(load(userId), profile);
     }
 
+    @Transactional
+    public UserAccount setPublicProfile(UUID userId, boolean publicProfile) {
+        UserProfile profile = profileOf(userId);
+        profile.setPublicProfile(publicProfile);
+        return mapper.toAccount(load(userId), profile);
+    }
+
     /** Points the profile at {@code fileId} (or clears it) and returns the previous avatar file, if any. */
     @Transactional
     public Optional<UUID> setAvatar(UUID userId, UUID fileId) {

@@ -68,6 +68,13 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - ArchUnit enforces that `journey..` knows no other feature module and that no module depends on it.
 - Private to its owner; recaps of a month or a year are computed on request.
 
+## Connect (implemented, see [connect.md](connect.md))
+
+- Profiles are **opt-in public**. Shareable content is only a published article and a `PUBLIC` experience, reached through `common.connect.PublicContentSource` (implemented by Write and Explore), the same seam as Journey, so Connect depends on no content module and none depends on it (ArchUnit).
+- Follows, likes, comments, bookmarks and reports reference content by type and id with no cross-module foreign key; reads resolve through the content sources, so anything that stops being public disappears at once.
+- Notifications (`com.lifelab.notification`) are created synchronously by Connect actions, deduplicated for follows and likes.
+- Public reads (a profile, what it shared, comments, counts) are `permitAll` with an optional viewer and never cached across users.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

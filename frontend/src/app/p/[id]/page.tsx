@@ -5,6 +5,8 @@ import { Clock } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { Markdown } from "@/components/common/markdown";
 import { UserAvatar } from "@/components/common/user-avatar";
+import { PublicEngagement } from "@/features/connect/components/public-engagement";
+import { PublicNav } from "@/features/connect/components/public-nav";
 import type { Post } from "@/features/write/types";
 
 /**
@@ -45,9 +47,7 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
         <Link href="/" aria-label="LIFELAB home">
           <Logo />
         </Link>
-        <Link href="/login" className="text-sm text-muted-foreground underline-offset-4 hover:underline">
-          Log in
-        </Link>
+        <PublicNav />
       </header>
       <main className="mx-auto max-w-3xl px-6 pb-24">
         <article>
@@ -83,6 +83,7 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
             </ul>
           )}
         </article>
+        <PublicEngagement type="ARTICLE" id={post.id} authorId={post.author.id} subject="this article" />
       </main>
     </div>
   );
