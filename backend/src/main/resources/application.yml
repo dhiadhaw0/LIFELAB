@@ -103,6 +103,7 @@ lifelab:
       - { path: /api/v1/habits, limit: 200, window: 1h }
       - { path: /api/v1/objectives, limit: 400, window: 1h }
       - { path: /api/v1/journal, limit: 400, window: 1h }
+      - { path: /api/v1/journey/moments, limit: 200, window: 1h }
       - { path: /api/v1/users/me, limit: 60, window: 1h }
   storage:
     type: ${STORAGE_TYPE:local}

@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Compass, Hammer, Lightbulb, PenLine, Route, Sprout } from "lucide-react";
-import { EmptyState } from "@/components/common/empty-state";
+import { BookOpen, Compass, Hammer, Lightbulb, PenLine, Sprout } from "lucide-react";
 import { CurrentProjects } from "@/features/create/components/current-projects";
 import { RecentExperiences } from "@/features/explore/components/recent-experiences";
 import { GoalsInFocus } from "@/features/grow/components/goals-in-focus";
+import { RecentMoments } from "@/features/journey/components/recent-moments";
 import { CurrentlyReading } from "@/features/read/components/currently-reading";
 import { RecentPosts } from "@/features/write/components/recent-posts";
 import { ProfileSummary } from "@/features/settings/components/profile-summary";
 import { DashboardGreeting } from "@/features/auth/components/dashboard-greeting";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -28,10 +26,6 @@ const SUGGESTIONS = [
   "Write three sentences about something that made you smile this week.",
   "Pick one book you have been meaning to start and read ten pages.",
   "Sketch or photograph one object on your desk.",
-];
-
-const SECTIONS = [
-  { title: "Activity timeline", icon: Route, empty: "Meaningful moments will gather on your journey.", href: "/journey" },
 ];
 
 export default function DashboardPage() {
@@ -66,25 +60,7 @@ export default function DashboardPage() {
 
         <GoalsInFocus />
 
-        {SECTIONS.map(({ title, icon: Icon, empty, href }) => (
-          <Card key={title} className="rounded-3xl shadow-soft">
-            <CardHeader>
-              <CardTitle className="font-heading text-xl">{title}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <EmptyState
-                icon={<Icon />}
-                title="Nothing here yet"
-                description={empty}
-                action={
-                  <Link href={href} className={cn(buttonVariants({ variant: "secondary" }), "mt-1 h-9 px-4")}>
-                    Open
-                  </Link>
-                }
-              />
-            </CardContent>
-          </Card>
-        ))}
+        <RecentMoments />
 
         <Card className="rounded-3xl shadow-soft md:col-span-2">
           <CardHeader>

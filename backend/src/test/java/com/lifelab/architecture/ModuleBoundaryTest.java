@@ -25,11 +25,27 @@ class ModuleBoundaryTest {
     @ArchTest
     static final ArchRule feature_modules_do_not_reach_into_other_modules_persistence =
             noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
-                    "com.lifelab.explore..", "com.lifelab.grow..")
+                    "com.lifelab.explore..", "com.lifelab.grow..", "com.lifelab.journey..")
                     .should().dependOnClassesThat().resideInAnyPackage(
                             "com.lifelab.user.repository..", "com.lifelab.user.entity..",
                             "com.lifelab.storage.repository..", "com.lifelab.storage.entity..",
                             "com.lifelab.auth.repository..", "com.lifelab.auth.entity..")
+                    .allowEmptyShould(true);
+
+    /** The timeline is assembled from {@code common.journey.MomentSource}s: it knows no module, and no module knows it. */
+    @ArchTest
+    static final ArchRule journey_knows_no_other_feature_module =
+            noClasses().that().resideInAPackage("com.lifelab.journey..")
+                    .should().dependOnClassesThat().resideInAnyPackage(
+                            "com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..", "com.lifelab.explore..",
+                            "com.lifelab.grow..", "com.lifelab.connect..")
+                    .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule no_module_depends_on_journey =
+            noClasses().that().resideInAnyPackage("com.lifelab.write..", "com.lifelab.read..", "com.lifelab.create..",
+                    "com.lifelab.explore..", "com.lifelab.grow..")
+                    .should().dependOnClassesThat().resideInAPackage("com.lifelab.journey..")
                     .allowEmptyShould(true);
 
     @ArchTest

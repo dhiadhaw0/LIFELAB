@@ -48,4 +48,31 @@ public interface BookRepository extends JpaRepository<Book, UUID>, JpaSpecificat
 
         long getCount();
     }
+
+    @Query("""
+            select b.id as id, b.title as title, b.author as author, b.finishedOn as finishedOn
+              from Book b
+             where b.ownerId = :owner and b.status = com.lifelab.read.model.BookStatus.COMPLETED
+               and b.finishedOn between :from and :to
+             order by b.finishedOn desc, b.id desc
+            """)
+    List<FinishedRow> finishedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from,
+            @Param("to") java.time.LocalDate to, org.springframework.data.domain.Pageable page);
+
+    @Query("""
+            select count(b) from Book b
+             where b.ownerId = :owner and b.status = com.lifelab.read.model.BookStatus.COMPLETED
+               and b.finishedOn between :from and :to
+            """)
+    long countFinishedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from, @Param("to") java.time.LocalDate to);
+
+    interface FinishedRow {
+        UUID getId();
+
+        String getTitle();
+
+        String getAuthor();
+
+        java.time.LocalDate getFinishedOn();
+    }
 }

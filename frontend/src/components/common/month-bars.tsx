@@ -3,7 +3,7 @@ import { monthLabel, plural } from "@/lib/format";
 export type MonthCount = { month: string; count: number };
 
 /** A count per month as plain CSS bars, with a text summary for assistive technology. */
-export function MonthBars({ months, label, noun, verb = "completed" }: { months: MonthCount[]; label: string; noun: string; verb?: string }) {
+export function MonthBars({ months, label, noun, verb = "completed", period = "in the last 12 months" }: { months: MonthCount[]; label: string; noun: string; verb?: string; period?: string }) {
   const max = Math.max(1, ...months.map((m) => m.count));
   const total = months.reduce((n, m) => n + m.count, 0);
   return (
@@ -26,7 +26,7 @@ export function MonthBars({ months, label, noun, verb = "completed" }: { months:
         ))}
       </div>
       <figcaption className="sr-only">
-        {plural(total, noun)} {verb} in the last 12 months.{" "}
+        {plural(total, noun)} {verb} {period}.{" "}
         {months
           .filter((m) => m.count > 0)
           .map((m) => `${monthLabel(m.month)}: ${m.count}`)

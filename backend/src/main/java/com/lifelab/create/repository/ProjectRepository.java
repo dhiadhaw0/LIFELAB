@@ -39,4 +39,31 @@ public interface ProjectRepository extends JpaRepository<Project, UUID>, JpaSpec
 
         long getCount();
     }
+
+    @Query("""
+            select p.id as id, p.title as title, p.category as category, p.completedOn as completedOn
+              from Project p
+             where p.ownerId = :owner and p.status = com.lifelab.create.model.ProjectStatus.COMPLETED
+               and p.completedOn between :from and :to
+             order by p.completedOn desc, p.id desc
+            """)
+    List<CompletedRow> completedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from,
+            @Param("to") java.time.LocalDate to, org.springframework.data.domain.Pageable page);
+
+    @Query("""
+            select count(p) from Project p
+             where p.ownerId = :owner and p.status = com.lifelab.create.model.ProjectStatus.COMPLETED
+               and p.completedOn between :from and :to
+            """)
+    long countCompletedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from, @Param("to") java.time.LocalDate to);
+
+    interface CompletedRow {
+        UUID getId();
+
+        String getTitle();
+
+        String getCategory();
+
+        java.time.LocalDate getCompletedOn();
+    }
 }

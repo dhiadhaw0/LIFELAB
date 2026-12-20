@@ -62,6 +62,12 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - The client sends its local `today` (accepted within ±1 day of the server date); `GrowDates` centralises the date rules, and `GrowOverviewService` answers the Today page in one call.
 - `ModuleBoundaryTest` also forbids `grow..` from reaching into another module's `repository`/`entity` packages.
 
+## My Life Journey (implemented, see [journey.md](journey.md))
+
+- The timeline is **derived**: each module implements `common.journey.MomentSource` for its own milestones (published article, finished book, completed project, visited experience, achieved goal, small win) and the journey module merges them, so nothing is copied or can go stale. The only table is `life_moments`, the moments a person writes by hand.
+- ArchUnit enforces that `journey..` knows no other feature module and that no module depends on it.
+- Private to its owner; recaps of a month or a year are computed on request.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

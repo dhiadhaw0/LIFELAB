@@ -15,6 +15,7 @@ Hibernate only validates it (`ddl-auto: validate`), so a mismatch between an ent
 | V6 | Create: `projects`, `project_steps`, `project_materials`, `project_images`; `PROJECT_COVER` file purpose |
 | V7 | Explore: `experiences`, `experience_images` |
 | V8 | Grow: `goals`, `goal_milestones`, `weekly_objectives`, `habits`, `habit_logs`, `journal_entries`, `mood_entries` |
+| V9 | Journey: `life_moments` |
 
 Further modules add their own migrations in the phase that implements them.
 
@@ -133,3 +134,4 @@ erDiagram
 - **Projects (V6):** like books, a project's state is guarded by `CHECK` constraints as well as by `ProjectLifecycle`: planned ⇒ 0%, completed ⇒ 100% with `completed_on`, `completed_on` only when completed, `target_date >= start_date`, `completed_on >= start_date`, budget not negative, 3-letter currency. `project_steps.done` and `done_at` must agree. A photo's step must belong to the same project: `project_images (project_id, step_id)` references `project_steps (project_id, id) ON DELETE SET NULL (step_id)`, so deleting a step keeps the photo (PostgreSQL 15+ column list). `UNIQUE (cover_file_id)` and `UNIQUE (file_id)` give one use per file. See [create.md](create.md).
 - **Experiences (V7):** `CHECK` constraints back the service rules: a rating (1 to 5) only when `status = 'DONE'`, latitude and longitude both null or both set and within range, `end_date >= start_date`, an end date needs a start date. Only one photo per experience can be the cover (partial unique index `WHERE is_cover`), and `UNIQUE (file_id)` gives one use per file. A partial index on `visibility = 'PUBLIC'` serves the public page. See [explore.md](explore.md).
 - **Grow (V8):** all private, no visibility column, everything cascades from `users`. `CHECK`s back the service rules: goal progress 0 to 100, `(status = 'ACHIEVED') = (achieved_on IS NOT NULL)`, a step is done exactly when `done_at` is set, `UNIQUE (goal_id, position)`, an objective's `week_start` is a Monday (`isodow = 1`), habit `target_per_week` 1 to 7, `UNIQUE (habit_id, log_date)`, journal `minutes` only for an `ACTIVITY` (1 to 1440), mood 1 to 5 and `UNIQUE (owner_id, entry_date)`. See [grow.md](grow.md).
+- **Journey (V9):** only `life_moments` (a person's own timeline entries, cascading from `users`, title not blank). The timeline itself has no table: it is computed from the other modules' data. See [journey.md](journey.md).

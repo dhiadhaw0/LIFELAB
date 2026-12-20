@@ -50,4 +50,31 @@ public interface ExperienceRepository extends JpaRepository<Experience, UUID>, J
 
         long getCount();
     }
+
+    @Query("""
+            select e.id as id, e.title as title, e.location as location, coalesce(e.endDate, e.startDate) as day
+              from Experience e
+             where e.ownerId = :owner and e.status = com.lifelab.explore.model.ExperienceStatus.DONE
+               and coalesce(e.endDate, e.startDate) between :from and :to
+             order by coalesce(e.endDate, e.startDate) desc, e.id desc
+            """)
+    List<VisitedRow> visitedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from,
+            @Param("to") java.time.LocalDate to, org.springframework.data.domain.Pageable page);
+
+    @Query("""
+            select count(e) from Experience e
+             where e.ownerId = :owner and e.status = com.lifelab.explore.model.ExperienceStatus.DONE
+               and coalesce(e.endDate, e.startDate) between :from and :to
+            """)
+    long countVisitedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from, @Param("to") java.time.LocalDate to);
+
+    interface VisitedRow {
+        UUID getId();
+
+        String getTitle();
+
+        String getLocation();
+
+        java.time.LocalDate getDay();
+    }
 }

@@ -23,4 +23,31 @@ public interface JournalRepository extends JpaRepository<JournalEntry, UUID>, Jp
 
         long getCount();
     }
+
+    @Query("""
+            select e.id as id, e.title as title, e.content as content, e.entryDate as entryDate
+              from JournalEntry e
+             where e.ownerId = :owner and e.kind = com.lifelab.grow.model.JournalKind.ACHIEVEMENT
+               and e.entryDate between :from and :to
+             order by e.entryDate desc, e.createdAt desc, e.id desc
+            """)
+    List<WinRow> winsBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from,
+            @Param("to") java.time.LocalDate to, org.springframework.data.domain.Pageable page);
+
+    @Query("""
+            select count(e) from JournalEntry e
+             where e.ownerId = :owner and e.kind = com.lifelab.grow.model.JournalKind.ACHIEVEMENT
+               and e.entryDate between :from and :to
+            """)
+    long countWinsBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from, @Param("to") java.time.LocalDate to);
+
+    interface WinRow {
+        UUID getId();
+
+        String getTitle();
+
+        String getContent();
+
+        java.time.LocalDate getEntryDate();
+    }
 }

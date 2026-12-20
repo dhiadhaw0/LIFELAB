@@ -29,4 +29,31 @@ public interface GoalRepository extends JpaRepository<Goal, UUID> {
     List<Goal> activeFirst(@Param("owner") UUID owner, Pageable page);
 
     long countByOwnerId(UUID ownerId);
+
+    @Query("""
+            select g.id as id, g.title as title, g.category as category, g.achievedOn as achievedOn
+              from Goal g
+             where g.ownerId = :owner and g.status = com.lifelab.grow.model.GoalStatus.ACHIEVED
+               and g.achievedOn between :from and :to
+             order by g.achievedOn desc, g.id desc
+            """)
+    List<AchievedRow> achievedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from,
+            @Param("to") java.time.LocalDate to, org.springframework.data.domain.Pageable page);
+
+    @Query("""
+            select count(g) from Goal g
+             where g.ownerId = :owner and g.status = com.lifelab.grow.model.GoalStatus.ACHIEVED
+               and g.achievedOn between :from and :to
+            """)
+    long countAchievedBetween(@Param("owner") UUID owner, @Param("from") java.time.LocalDate from, @Param("to") java.time.LocalDate to);
+
+    interface AchievedRow {
+        UUID getId();
+
+        String getTitle();
+
+        String getCategory();
+
+        java.time.LocalDate getAchievedOn();
+    }
 }
