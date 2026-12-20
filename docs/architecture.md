@@ -33,6 +33,13 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - Articles and private journal entries in one `posts` table; Markdown content, rendered without raw HTML.
 - Optimistic locking on every save; published articles are readable anonymously at `GET /posts/{id}`, everything else is a 404.
 
+## Read module (implemented, see [read.md](read.md))
+
+- Books with status, progress and dates kept consistent by `BookService` and by database `CHECK` constraints; notes and quotations, ordered reading lists, saved links and a statistics endpoint. Everything is owner-scoped and another user's resource is a 404.
+- Saved links are stored as pasted and **never fetched by the server** (no SSRF surface, no scraping).
+- `ModuleBoundaryTest` also forbids `read..` and `write..` from reaching into another module's `repository`/`entity` packages; they use the public services (`FileService`).
+- `features/read` follows the same layout as `features/write`; the Read pages are route-based (`/read`, `/read/{id}`, `/read/lists`, `/read/links`) under a shared sub-navigation.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).

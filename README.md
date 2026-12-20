@@ -10,7 +10,7 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Phases 1a (foundation) and 1b (authentication) are done; the product modules follow.
+> **Status:** Foundation, authentication, profile and uploads, the **Write** module and the **Read** module are done (see [docs/roadmap.md](docs/roadmap.md)). Create, Explore, Grow, Journey and Connect follow.
 > See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites
@@ -87,7 +87,7 @@ cd frontend && npm run lint && npm run typecheck
 ```
 backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,journey,notification,storage})
 frontend/   Next.js app (src/app routes, src/components, src/lib/api centralized API client)
-docs/       architecture, auth, database, storage, write and roadmap
+docs/       architecture, auth, database, storage, write, read and roadmap
 docker-compose.yml   local PostgreSQL, Mailpit and backend
 ```
 

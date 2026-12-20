@@ -94,6 +94,9 @@ lifelab:
       - { path: /api/v1/users/me/avatar, limit: 20, window: 1h }
       - { path: /api/v1/files, limit: 100, window: 1h }
       - { path: /api/v1/posts, limit: 120, window: 1h }
+      - { path: /api/v1/books, limit: 200, window: 1h }
+      - { path: /api/v1/reading-links, limit: 200, window: 1h }
+      - { path: /api/v1/reading-lists, limit: 100, window: 1h }
       - { path: /api/v1/users/me, limit: 60, window: 1h }
   storage:
     type: ${STORAGE_TYPE:local}

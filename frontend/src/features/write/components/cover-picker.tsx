@@ -14,11 +14,18 @@ export function CoverPicker({
   coverUrl,
   onChange,
   disabled,
+  upload = writeApi.uploadCover,
+  alt = "Current cover",
+  imageClassName = "aspect-[16/7] max-h-48 w-full rounded-2xl object-cover",
 }: {
   coverUrl: string | undefined;
   /** Called with the stored file (or null when removed). The post itself is saved by the editor's autosave. */
   onChange: (file: { id: string; url: string } | null) => void;
   disabled?: boolean;
+  /** Stores the chosen image; defaults to the post cover endpoint. */
+  upload?: (file: File) => Promise<{ id: string; url: string }>;
+  alt?: string;
+  imageClassName?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -34,7 +41,7 @@ export function CoverPicker({
     setError(null);
     setBusy(true);
     try {
-      onChange(await writeApi.uploadCover(file));
+      onChange(await upload(file));
     } catch (e) {
       setError(isApiError(e) ? e.message : "Could not upload that image.");
     } finally {
@@ -47,7 +54,7 @@ export function CoverPicker({
       <p className="text-sm leading-none font-medium">Cover image</p>
       {coverUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- same-origin, access-controlled file; next/image would bypass the API proxy
-        <img src={coverUrl} alt="Current cover" className="aspect-[16/7] max-h-48 w-full rounded-2xl object-cover" />
+        <img src={coverUrl} alt={alt} className={imageClassName} />
       )}
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="secondary" disabled={disabled || busy} onClick={() => input.current?.click()}>
