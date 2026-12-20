@@ -14,7 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Throttles state-changing requests (POST/PUT/PATCH/DELETE) to the configured endpoints, per client address and path. */
+/** Throttles state-changing requests (POST/PUT/PATCH/DELETE) per client address: the specific rule for an exact path, otherwise a general ceiling. */
 public class RateLimitFilter extends OncePerRequestFilter {
 
     private final RateLimitProperties props;
@@ -38,22 +38,28 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
         String path = request.getRequestURI();
+        String key = "default-writes";
+        int limit = props.defaultWrites().limit();
+        java.time.Duration window = props.defaultWrites().window();
         for (RateLimitProperties.Rule rule : props.rules()) {
             if (rule.path().equals(path)) {
-                // getRemoteAddr() is the real client only if the container is configured to trust the
-                // forwarding proxy (server.forward-headers-strategy=native in production).
-                RateLimiter.Decision d = limiter.tryAcquire(rule.path() + "|" + request.getRemoteAddr(), rule.limit(), rule.window());
-                if (!d.allowed()) {
-                    response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
-                    response.setHeader(HttpHeaders.RETRY_AFTER, String.valueOf(d.retryAfterSeconds()));
-                    response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
-                    objectMapper.writeValue(response.getOutputStream(), GlobalExceptionHandler.problem(
-                            HttpStatus.TOO_MANY_REQUESTS, ErrorCode.TOO_MANY_REQUESTS,
-                            "Too many requests, please try again later"));
-                    return;
-                }
+                key = rule.path();
+                limit = rule.limit();
+                window = rule.window();
                 break;
             }
+        }
+        // getRemoteAddr() is the real client only if the container is configured to trust the
+        // forwarding proxy (server.forward-headers-strategy=native in production).
+        RateLimiter.Decision d = limiter.tryAcquire(key + "|" + request.getRemoteAddr(), limit, window);
+        if (!d.allowed()) {
+            response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
+            response.setHeader(HttpHeaders.RETRY_AFTER, String.valueOf(d.retryAfterSeconds()));
+            response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
+            objectMapper.writeValue(response.getOutputStream(), GlobalExceptionHandler.problem(
+                    HttpStatus.TOO_MANY_REQUESTS, ErrorCode.TOO_MANY_REQUESTS,
+                    "Too many requests, please try again later"));
+            return;
         }
         chain.doFilter(request, response);
     }

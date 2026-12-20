@@ -19,7 +19,11 @@ public class RateLimiter {
     private static final int PURGE_EVERY = 500;
 
     private final Clock clock;
-    private final ConcurrentHashMap<String, Deque<Long>> hits = new ConcurrentHashMap<>();
+    /** The recent hits of one key and the window they count in, so a purge never judges them by another rule's window. */
+    private record Hits(Deque<Long> times, long windowMs) {
+    }
+
+    private final ConcurrentHashMap<String, Hits> hits = new ConcurrentHashMap<>();
     private final AtomicInteger calls = new AtomicInteger();
 
     public RateLimiter(Clock clock) {
@@ -29,7 +33,7 @@ public class RateLimiter {
     public Decision tryAcquire(String key, int limit, Duration window) {
         long now = clock.millis();
         long windowMs = window.toMillis();
-        Deque<Long> deque = hits.computeIfAbsent(key, k -> new ArrayDeque<>());
+        Deque<Long> deque = hits.computeIfAbsent(key, k -> new Hits(new ArrayDeque<>(), windowMs)).times();
         Decision decision;
         synchronized (deque) {
             while (!deque.isEmpty() && now - deque.peekFirst() >= windowMs) {
@@ -44,16 +48,16 @@ public class RateLimiter {
             }
         }
         if (calls.incrementAndGet() % PURGE_EVERY == 0) {
-            purge(now, windowMs);
+            purge(now);
         }
         return decision;
     }
 
-    private void purge(long now, long windowMs) {
+    private void purge(long now) {
         hits.entrySet().removeIf(e -> {
-            synchronized (e.getValue()) {
-                Long newest = e.getValue().peekLast();
-                return newest == null || now - newest >= windowMs;
+            synchronized (e.getValue().times()) {
+                Long newest = e.getValue().times().peekLast();
+                return newest == null || now - newest >= e.getValue().windowMs();
             }
         });
     }

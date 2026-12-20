@@ -56,5 +56,5 @@ issued. A completed password reset marks the address verified (the mailbox was p
 2. **Concurrent refresh from two tabs** presents the same refresh token twice, which looks like replay and ends the session. The client already shares one refresh call within a tab; cross-tab coordination (BroadcastChannel or a short server-side grace window) is a follow-up.
 3. **Rate limiter is in-memory** (correct for one instance). Scaling out needs a shared store such as Redis.
 4. **No account lockout or MFA.** Per-account lockout would let an attacker lock out victims; revisit together with MFA.
-5. **Reset/verification tokens travel in URLs.** Pages that read them load no third-party resources, and the Referrer-Policy limits leakage; a strict CSP is planned for Phase 5.
+5. **Reset/verification tokens travel in URLs.** Pages that read them load no third-party resources, and the Referrer-Policy limits leakage; the Content-Security-Policy (see [security.md](security.md)) allows no other origin.
 6. Behind a reverse proxy, set `server.forward-headers-strategy=native` (already on in `prod`) so rate limiting sees real client addresses, and only expose the app through that proxy.

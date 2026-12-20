@@ -68,4 +68,17 @@ class RateLimiterTest {
         assertThat(limiter.tryAcquire("a", 3, window).allowed()).isFalse();
         assertThat(limiter.tryAcquire("b", 3, window).allowed()).isTrue();
     }
+
+    @Test
+    void aPurgeNeverForgetsALongWindowBecauseAShortOneTriggeredIt() {
+        // one hit under a one-hour rule...
+        assertThat(limiter.tryAcquire("long", 1, Duration.ofHours(1)).allowed()).isTrue();
+        clock.advance(Duration.ofMinutes(10));
+        // ...then plenty of traffic under a one-minute rule, enough to trigger several purges
+        for (int i = 0; i < 1500; i++) {
+            limiter.tryAcquire("busy" + i, 5, Duration.ofMinutes(1));
+        }
+        // the hour-long counter still remembers its hit
+        assertThat(limiter.tryAcquire("long", 1, Duration.ofHours(1)).allowed()).isFalse();
+    }
 }
