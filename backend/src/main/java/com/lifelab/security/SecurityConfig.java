@@ -69,7 +69,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                        .requestMatchers("/api/v1/auth/change-password").authenticated()
                         .requestMatchers("/api/v1/auth/**").permitAll()
+                        // Visibility (public vs private) is enforced per file in FileService; private files 404.
+                        .requestMatchers(HttpMethod.GET, "/api/v1/files/*").permitAll()
                         .anyRequest().authenticated());
         return http.build();
     }

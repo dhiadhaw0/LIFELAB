@@ -51,6 +51,9 @@ Defaults work out of the box for development. To override, copy `.env.example` t
 | `COOKIE_SECURE` | backend | `false` in `dev`, `true` otherwise |
 | `FRONTEND_URL` | backend | `http://localhost:3000` (used in e-mail links) |
 | `MAIL_HOST/PORT/USERNAME/PASSWORD` | backend | Mailpit on `localhost:1025` |
+| `STORAGE_TYPE` | backend | `local` (`s3` in `prod`) |
+| `STORAGE_LOCAL_DIR` | backend | `./uploads` (git-ignored) |
+| `S3_BUCKET/REGION/ENDPOINT/ACCESS_KEY/SECRET_KEY/PATH_STYLE` | backend | required when `STORAGE_TYPE=s3`; no defaults for the keys |
 | `RATE_LIMIT_ENABLED` | backend | `true` |
 | `API_DOCS_ENABLED` | backend (prod) | `false` |
 | `BACKEND_URL` | frontend (server side) | `http://localhost:8080` |
@@ -84,7 +87,7 @@ cd frontend && npm run lint && npm run typecheck
 ```
 backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,journey,notification,storage})
 frontend/   Next.js app (src/app routes, src/components, src/lib/api centralized API client)
-docs/       architecture and roadmap
+docs/       architecture, auth, database, storage and roadmap
 docker-compose.yml   local PostgreSQL, Mailpit and backend
 ```
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, Compass, Hammer, Lightbulb, ListChecks, PenLine, Route, Sprout } from "lucide-react";
 import { EmptyState } from "@/components/common/empty-state";
+import { ProfileSummary } from "@/features/settings/components/profile-summary";
 import { DashboardGreeting } from "@/features/auth/components/dashboard-greeting";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
@@ -53,6 +54,8 @@ export default function DashboardPage() {
       </section>
 
       <div className="grid gap-5 md:grid-cols-2">
+        <ProfileSummary />
+
         {SECTIONS.map(({ title, icon: Icon, empty, href }) => (
           <Card key={title} className="rounded-3xl shadow-soft">
             <CardHeader>

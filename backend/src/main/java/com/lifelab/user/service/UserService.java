@@ -69,6 +69,29 @@ public class UserService {
     }
 
     @Transactional
+    public UserAccount updateProfile(UUID userId, String displayName, String bio) {
+        UserProfile profile = profileOf(userId);
+        profile.setDisplayName(displayName.trim());
+        profile.setBio(bio == null || bio.isBlank() ? null : bio.trim());
+        return mapper.toAccount(load(userId), profile);
+    }
+
+    /** Points the profile at {@code fileId} (or clears it) and returns the previous avatar file, if any. */
+    @Transactional
+    public Optional<UUID> setAvatar(UUID userId, UUID fileId) {
+        UserProfile profile = profileOf(userId);
+        Optional<UUID> previous = Optional.ofNullable(profile.getAvatarFileId());
+        profile.setAvatarFileId(fileId);
+        return previous;
+    }
+
+    /** Hard delete; every owned row goes with it through ON DELETE CASCADE. */
+    @Transactional
+    public void deleteUser(UUID userId) {
+        users.delete(load(userId));
+    }
+
+    @Transactional
     public void markEmailVerified(UUID userId) {
         load(userId).setEmailVerified(true);
     }
@@ -81,6 +104,10 @@ public class UserService {
     @Transactional
     public void recordLogin(UUID userId) {
         load(userId).setLastLoginAt(Instant.now(clock));
+    }
+
+    private UserProfile profileOf(UUID userId) {
+        return profiles.findByUserId(userId).orElseThrow(() -> ResourceNotFoundException.of("User"));
     }
 
     private User load(UUID userId) {

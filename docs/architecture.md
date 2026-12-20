@@ -23,11 +23,17 @@ Monorepo: `backend/` (Spring Boot modular monolith), `frontend/` (Next.js), Post
 - The browser only talks to the Next.js origin. `/api/v1/*` is rewritten to Spring Boot, so cookies are first-party in every environment. Production needs the frontend and API reachable through the same site (the rewrite) or sibling subdomains.
 - Implemented in Phase 1b with the properties above; limitations are listed in auth.md.
 
+## Files and storage (implemented, see [storage.md](storage.md))
+
+- `FileStorage` interface with a local-filesystem implementation (default) and an S3-compatible one (S3, Cloudflare R2, MinIO) selected by `lifelab.storage.type`.
+- Uploads are validated by content, re-encoded, stripped of metadata and stored under server-generated keys. Files are served through the API, which enforces visibility; storage paths are never exposed.
+
 ## Frontend
 
 - App Router route groups: `(marketing)` landing, `(app)` authenticated shell. `(auth)` holds login, register, forgot/reset password and e-mail confirmation. `(app)/layout.tsx` wraps pages in `AuthGuard` (a UX guard; the backend authorises every request).
 - One API client (`src/lib/api/client.ts`): same-origin, credentials included, CSRF header, single-flight refresh on 401 with one retry, errors normalised to `ApiError`.
 - `src/lib/navigation.ts` is the single source of truth for sidebar, mobile nav and dashboard shortcuts.
+- `features/settings` (profile, avatar, password, account deletion) follows the `features/auth` layout: `api.ts`, `hooks.ts`, `schemas.ts`, `components/`.
 - Placeholder pages for unbuilt modules say so explicitly and show no fake data.
 - Next.js `cacheComponents` is **off**: the app is private, per-user and client-driven, so it would add constraints for no gain.
 

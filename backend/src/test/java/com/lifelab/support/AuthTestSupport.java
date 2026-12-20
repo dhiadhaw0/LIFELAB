@@ -60,6 +60,44 @@ public class AuthTestSupport {
         return mvc.perform(req);
     }
 
+    /** Any JSON request with a valid CSRF pair (PUT, DELETE...). */
+    public ResultActions json(org.springframework.http.HttpMethod method, String path, Object body, Cookie... cookies)
+            throws Exception {
+        String csrf = csrfToken();
+        MockHttpServletRequestBuilder req = MockMvcRequestBuilders.request(method, path)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(body == null ? Map.of() : body))
+                .cookie(new Cookie("XSRF-TOKEN", csrf))
+                .header("X-XSRF-TOKEN", csrf);
+        if (cookies.length > 0) {
+            req.cookie(cookies);
+        }
+        return mvc.perform(req);
+    }
+
+    /** Multipart upload with a valid CSRF pair. */
+    public ResultActions upload(org.springframework.http.HttpMethod method, String path,
+            org.springframework.mock.web.MockMultipartFile file, Map<String, String> params, Cookie... cookies)
+            throws Exception {
+        String csrf = csrfToken();
+        var req = MockMvcRequestBuilders.multipart(method, path).file(file)
+                .cookie(new Cookie("XSRF-TOKEN", csrf))
+                .header("X-XSRF-TOKEN", csrf);
+        params.forEach(req::param);
+        if (cookies.length > 0) {
+            req.cookie(cookies);
+        }
+        return mvc.perform(req);
+    }
+
+    /** Registers, confirms the e-mail through the captured message, logs in, and returns the session cookies. */
+    public Session signUp(CapturingEmailService emails, String email, String name) throws Exception {
+        post("/api/v1/auth/register", Map.of("email", email, "password", PASSWORD, "displayName", name));
+        post("/api/v1/auth/verify-email", Map.of("token", emails.lastTokenTo(email)));
+        var result = post("/api/v1/auth/login", Map.of("email", email, "password", PASSWORD)).andReturn();
+        return sessionFrom(result.getResponse());
+    }
+
     public void register(String email, String password, String name) throws Exception {
         post("/api/v1/auth/register", Map.of("email", email, "password", password, "displayName", name));
     }

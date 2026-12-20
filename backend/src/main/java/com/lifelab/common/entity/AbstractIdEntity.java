@@ -25,6 +25,14 @@ public abstract class AbstractIdEntity implements Persistable<UUID> {
     @Transient
     private boolean isNew = true;
 
+    protected AbstractIdEntity() {
+    }
+
+    /** For entities whose id must be known before construction (e.g. to derive an object-store key). */
+    protected AbstractIdEntity(UUID id) {
+        this.id = id;
+    }
+
     @Override
     public UUID getId() {
         return id;

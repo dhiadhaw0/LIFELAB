@@ -69,6 +69,7 @@ export function LoginForm() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
         {params.get("expired") && !serverError && <FormAlert>Your session ended. Please log in again.</FormAlert>}
         {params.get("verified") && !serverError && <FormAlert tone="success">E-mail confirmed. You can log in now.</FormAlert>}
+        {params.get("deleted") && !serverError && <FormAlert tone="success">Your account has been deleted.</FormAlert>}
         {params.get("reset") && !serverError && <FormAlert tone="success">Password updated. Log in with your new password.</FormAlert>}
         {serverError && (
           <FormAlert>

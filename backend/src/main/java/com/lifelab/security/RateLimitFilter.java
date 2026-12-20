@@ -14,7 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-/** Throttles POSTs to the configured sensitive endpoints, per client address and path. */
+/** Throttles state-changing requests (POST/PUT/PATCH/DELETE) to the configured endpoints, per client address and path. */
 public class RateLimitFilter extends OncePerRequestFilter {
 
     private final RateLimitProperties props;
@@ -29,7 +29,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        return !props.enabled() || !"POST".equals(request.getMethod());
+        String method = request.getMethod();
+        boolean readOnly = "GET".equals(method) || "HEAD".equals(method) || "OPTIONS".equals(method);
+        return !props.enabled() || readOnly;
     }
 
     @Override

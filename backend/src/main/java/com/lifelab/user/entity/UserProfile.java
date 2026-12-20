@@ -27,6 +27,11 @@ public class UserProfile extends BaseEntity {
     @Column(length = 500)
     private String bio;
 
+    /** Plain id (no JPA relation): the file belongs to the storage module. */
+    @Setter
+    @Column(name = "avatar_file_id")
+    private UUID avatarFileId;
+
     public UserProfile(UUID userId, String displayName) {
         this.userId = userId;
         this.displayName = displayName;

@@ -6,6 +6,10 @@ lifelab:
     jwt-secret: test-only-secret-0123456789-abcdefghijklmnop
     cookie-secure: false
     frontend-url: http://localhost:3000
+  storage:
+    type: local
+    local:
+      root-dir: target/test-uploads
   rate-limit:
     enabled: false              # enabled explicitly by the tests that exercise it
 logging:

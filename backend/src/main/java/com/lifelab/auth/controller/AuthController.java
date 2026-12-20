@@ -1,5 +1,6 @@
 package com.lifelab.auth.controller;
 
+import com.lifelab.auth.dto.ChangePasswordRequest;
 import com.lifelab.auth.dto.EmailRequest;
 import com.lifelab.auth.dto.LoginRequest;
 import com.lifelab.auth.dto.RegisterRequest;
@@ -10,6 +11,7 @@ import com.lifelab.auth.service.RegistrationService;
 import com.lifelab.auth.service.SessionService;
 import com.lifelab.common.exception.UnauthenticatedException;
 import com.lifelab.security.AuthCookies;
+import com.lifelab.security.AuthenticatedUser;
 import com.lifelab.user.dto.UserResponse;
 import com.lifelab.user.mapper.UserMapper;
 import io.swagger.v3.oas.annotations.Operation;
@@ -19,6 +21,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -106,6 +109,19 @@ public class AuthController {
     public void logout(HttpServletRequest http, HttpServletResponse response) {
         sessions.logout(AuthCookies.read(http, AuthCookies.REFRESH).orElse(null));
         cookies.clear(response);
+    }
+
+    @Operation(summary = "Change password while signed in; ends all other sessions and keeps this one")
+    @PostMapping("/change-password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void changePassword(
+            @AuthenticationPrincipal AuthenticatedUser principal,
+            @Valid @RequestBody ChangePasswordRequest request,
+            HttpServletRequest http,
+            HttpServletResponse response) {
+        SessionService.Session s = sessions.changePassword(
+                principal.id(), request.currentPassword(), request.newPassword(), http.getHeader(HttpHeaders.USER_AGENT));
+        cookies.write(response, s.accessToken(), s.refreshToken());
     }
 
     @PostMapping("/forgot-password")

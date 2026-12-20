@@ -1,5 +1,6 @@
 package com.lifelab.user.dto;
 
+import java.time.Instant;
 import java.util.Set;
 import java.util.UUID;
 
@@ -14,5 +15,8 @@ public record UserAccount(
         boolean emailVerified,
         boolean enabled,
         Set<String> roles,
-        String displayName) {
+        String displayName,
+        String bio,
+        UUID avatarFileId,
+        Instant createdAt) {
 }

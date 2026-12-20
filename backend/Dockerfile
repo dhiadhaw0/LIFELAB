@@ -10,6 +10,8 @@ RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -q -DskipTests package \
 
 FROM eclipse-temurin:21-jre-alpine
 RUN addgroup -S lifelab && adduser -S lifelab -G lifelab
+# Writable upload directory for STORAGE_TYPE=local; a named volume mounted here inherits this ownership.
+RUN mkdir -p /data/uploads && chown lifelab:lifelab /data/uploads
 WORKDIR /app
 COPY --from=build /extracted/dependencies/ ./
 COPY --from=build /extracted/spring-boot-loader/ ./

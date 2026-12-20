@@ -1,5 +1,7 @@
 package com.lifelab.auth.service;
 
+import com.lifelab.common.exception.BadRequestException;
+import com.lifelab.common.exception.BusinessRuleException;
 import com.lifelab.common.exception.ErrorCode;
 import com.lifelab.common.exception.ForbiddenOperationException;
 import com.lifelab.common.exception.UnauthenticatedException;
@@ -9,6 +11,7 @@ import com.lifelab.user.dto.UserAccount;
 import com.lifelab.user.service.UserService;
 import jakarta.annotation.PostConstruct;
 import java.util.Optional;
+import java.util.UUID;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -72,6 +75,26 @@ public class SessionService {
             throw new UnauthenticatedException("Invalid session");
         }
         return new Session(jwtService.issueAccessToken(account.id(), account.roles()), issued.rawToken(), account);
+    }
+
+    /**
+     * Changes the password of a signed-in user. Every session on every device is ended, then a fresh one is
+     * issued for the device that made the change, so the user is not logged out of the page they are on.
+     */
+    public Session changePassword(UUID userId, String currentPassword, String newPassword, String userAgent) {
+        UserAccount account = userService.findById(userId)
+                .filter(UserAccount::enabled)
+                .orElseThrow(() -> new UnauthenticatedException("Session is no longer valid"));
+        if (!passwordEncoder.matches(currentPassword, account.passwordHash())) {
+            throw new BadRequestException(ErrorCode.INVALID_CURRENT_PASSWORD, "The current password is incorrect");
+        }
+        if (passwordEncoder.matches(newPassword, account.passwordHash())) {
+            throw new BusinessRuleException("Choose a password you have not used before");
+        }
+        userService.updatePassword(userId, passwordEncoder.encode(newPassword));
+        refreshTokens.revokeAllForUser(userId);
+        String refresh = refreshTokens.issueNewFamily(userId, userAgent);
+        return new Session(jwtService.issueAccessToken(userId, account.roles()), refresh, account);
     }
 
     public void logout(String rawRefreshToken) {

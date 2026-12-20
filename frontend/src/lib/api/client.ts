@@ -150,7 +150,8 @@ export const api = {
     request<T>("PUT", path, { ...opts, body }),
   patch: <T>(path: string, body?: unknown, opts?: Omit<RequestOptions, "body">) =>
     request<T>("PATCH", path, { ...opts, body }),
-  delete: <T = void>(path: string, opts?: Omit<RequestOptions, "body">) => request<T>("DELETE", path, opts),
+  delete: <T = void>(path: string, body?: unknown, opts?: Omit<RequestOptions, "body">) =>
+    request<T>("DELETE", path, { ...opts, body }),
 };
 
 /** Test helper: reset module state between tests. */

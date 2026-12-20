@@ -23,7 +23,7 @@ vi.mock("../api", () => ({
   fetchCurrentUser: api.me,
 }));
 
-const user = { id: "1", email: "ada@example.com", displayName: "Ada", emailVerified: true, roles: ["USER"] };
+const user = { id: "1", email: "ada@example.com", displayName: "Ada", emailVerified: true, roles: ["USER"], createdAt: "2026-01-01T00:00:00Z" };
 
 function renderForm(children: ReactNode = <LoginForm />) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });

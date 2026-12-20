@@ -72,6 +72,15 @@ describe("api client", () => {
     await expect(api.delete("/posts/1")).resolves.toBeUndefined();
   });
 
+  it("sends a JSON body with DELETE when given one", async () => {
+    fetchMock.mockResolvedValue(json(204));
+    await api.delete("/users/me", { password: "secret-pass-1" });
+    const init = fetchMock.mock.calls[0][1];
+    expect(init.method).toBe("DELETE");
+    expect(init.headers["Content-Type"]).toBe("application/json");
+    expect(JSON.parse(init.body)).toEqual({ password: "secret-pass-1" });
+  });
+
   it("returns undefined for a bodiless 202 Accepted instead of failing to parse JSON", async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 202 }));
     await expect(api.post("/auth/register", {})).resolves.toBeUndefined();
