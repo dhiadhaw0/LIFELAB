@@ -14,7 +14,7 @@ export function PersonRow({ person }: { person: Person }) {
           {person.displayName}
           {person.me && <span className="ml-2 text-xs font-normal text-muted-foreground">(you)</span>}
         </Link>
-        {person.bio && <p className="line-clamp-1 text-sm text-muted-foreground">{person.bio}</p>}
+        {person.bio && <p dir="auto" className="line-clamp-1 text-sm text-muted-foreground">{person.bio}</p>}
       </div>
       {!person.me && <FollowButton userId={person.id} name={person.displayName} following={person.following} />}
     </li>

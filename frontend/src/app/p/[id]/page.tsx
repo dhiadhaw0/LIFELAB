@@ -55,8 +55,8 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
           {post.category && (
             <p className="mb-3 text-xs font-medium tracking-[0.18em] text-terracotta uppercase">{post.category.name}</p>
           )}
-          <h1 className="font-heading text-4xl leading-tight font-semibold sm:text-5xl">{post.title}</h1>
-          {post.subtitle && <p className="mt-4 text-xl text-muted-foreground">{post.subtitle}</p>}
+          <h1 dir="auto" className="font-heading text-4xl leading-tight font-semibold sm:text-5xl">{post.title}</h1>
+          {post.subtitle && <p dir="auto" className="mt-4 text-xl text-muted-foreground">{post.subtitle}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <UserAvatar name={post.author.displayName} src={post.author.avatarUrl} size="sm" />

@@ -21,12 +21,12 @@ export function ContentCardView({ card }: { card: ContentCard }) {
           <span className="font-medium tracking-wide text-terracotta uppercase">{CONTENT_LABEL[card.type]}</span>
           <time dateTime={card.at}>{timeAgo(card.at)}</time>
         </p>
-        <h3 className="font-heading text-xl leading-snug font-semibold">
+        <h3 dir="auto" className="font-heading text-xl leading-snug font-semibold">
           <Link href={href} className="hover:text-terracotta">
             {card.title}
           </Link>
         </h3>
-        {card.summary && <p className="line-clamp-2 max-w-prose text-sm text-muted-foreground">{card.summary}</p>}
+        {card.summary && <p dir="auto" className="line-clamp-2 max-w-prose text-sm text-muted-foreground">{card.summary}</p>}
         {author && (
           <p className="flex items-center gap-2 text-sm">
             <UserAvatar name={author.displayName} src={author.avatarUrl} size="sm" />

@@ -283,6 +283,7 @@ export function PostEditor({ post }: { post: Post }) {
               maxLength={200}
               readOnly={working}
               placeholder={isArticle ? "Untitled article" : "Untitled entry"}
+              dir="auto"
               onChange={(e) => change({ title: e.target.value })}
               className="w-full bg-transparent font-heading text-4xl leading-tight font-semibold outline-none placeholder:text-muted-foreground/40 sm:text-5xl"
             />
@@ -292,6 +293,7 @@ export function PostEditor({ post }: { post: Post }) {
               maxLength={300}
               readOnly={working}
               placeholder="Add a subtitle"
+              dir="auto"
               onChange={(e) => change({ subtitle: e.target.value })}
               className="w-full bg-transparent text-xl text-muted-foreground outline-none placeholder:text-muted-foreground/40"
             />
@@ -303,6 +305,7 @@ export function PostEditor({ post }: { post: Post }) {
               maxLength={100_000}
               readOnly={working}
               placeholder="Start writing. Markdown works: **bold**, _italic_, # headings, > quotes, - lists."
+              dir="auto"
               onChange={(e) => change({ content: e.target.value })}
               onKeyDown={onKeyDown}
               className="min-h-[55vh] resize-none border-0 bg-transparent px-0 text-lg leading-8 shadow-none focus-visible:ring-0 dark:bg-transparent"
@@ -315,7 +318,7 @@ export function PostEditor({ post }: { post: Post }) {
               <img src={coverUrl} alt="" className="mb-8 aspect-[16/7] w-full rounded-3xl object-cover" />
             )}
             <h1 className="font-heading text-4xl leading-tight font-semibold sm:text-5xl">{draft.title || "Untitled"}</h1>
-            {draft.subtitle && <p className="mt-3 text-xl text-muted-foreground">{draft.subtitle}</p>}
+            {draft.subtitle && <p dir="auto" className="mt-3 text-xl text-muted-foreground">{draft.subtitle}</p>}
             <div className="mt-8">
               {draft.content.trim() ? (
                 <Markdown>{draft.content}</Markdown>

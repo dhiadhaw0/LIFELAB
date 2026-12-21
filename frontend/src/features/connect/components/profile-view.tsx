@@ -71,7 +71,7 @@ export function ProfileView({ id }: { id: string }) {
         <UserAvatar name={p.displayName} src={p.avatarUrl} size="lg" />
         <div className="min-w-0 flex-1 space-y-2">
           <h1 className="font-heading text-4xl leading-tight font-semibold">{p.displayName}</h1>
-          {p.bio && <p className="max-w-prose whitespace-pre-line text-muted-foreground">{p.bio}</p>}
+          {p.bio && <p dir="auto" className="max-w-prose whitespace-pre-line text-muted-foreground">{p.bio}</p>}
           <p className="text-sm text-muted-foreground">
             Member since {memberSince(p.memberSince)} · {plural(p.followers, "follower")} · {plural(p.following, "person", "people")} followed
           </p>

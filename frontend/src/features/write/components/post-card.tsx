@@ -27,13 +27,13 @@ export function PostCard({
           <StatusBadge status={post.status} />
           {post.category && <span className="text-xs text-muted-foreground">{post.category.name}</span>}
         </div>
-        <h3 className="font-heading text-xl leading-snug font-semibold">
+        <h3 dir="auto" className="font-heading text-xl leading-snug font-semibold">
           {/* The whole card is clickable through this link's pseudo-element; tags and delete sit above it. */}
           <Link href={`/write/${post.id}`} className="after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none">
             {post.title || "Untitled"}
           </Link>
         </h3>
-        {post.excerpt && <p className="line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>}
+        {post.excerpt && <p dir="auto" className="line-clamp-2 text-sm text-muted-foreground">{post.excerpt}</p>}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span>Edited {date.format(new Date(post.updatedAt))}</span>
           {post.wordCount > 0 && (

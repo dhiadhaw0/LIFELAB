@@ -39,7 +39,7 @@ function Comment({ comment, signedIn }: { comment: CommentItem; signedIn: boolea
           </time>
         </p>
         {/* Plain text on purpose: React escapes it, and line breaks are kept. */}
-        <p className="max-w-prose text-sm break-words whitespace-pre-line">{comment.body}</p>
+        <p dir="auto" className="max-w-prose text-sm break-words whitespace-pre-line">{comment.body}</p>
         {deleteComment.isError && <FormAlert>Could not remove this comment. Please try again.</FormAlert>}
         {signedIn && (
           <div className="flex flex-wrap items-center gap-1">

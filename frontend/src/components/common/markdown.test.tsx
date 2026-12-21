@@ -17,6 +17,13 @@ describe("Markdown", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Medium" })).toBeInTheDocument();
   });
 
+  it("lets each block follow the direction of its own language, so Arabic reads right to left", () => {
+    render(<Markdown>{"مرحبا بكم في المقال\n\n## عنوان فرعي\n\n- نقطة أولى"}</Markdown>);
+    expect(screen.getByText("مرحبا بكم في المقال")).toHaveAttribute("dir", "auto");
+    expect(screen.getByRole("heading", { level: 3, name: "عنوان فرعي" })).toHaveAttribute("dir", "auto");
+    expect(screen.getByRole("list")).toHaveAttribute("dir", "auto");
+  });
+
   it("never turns raw HTML into elements", () => {
     const { container } = render(
       <Markdown>{'<script>alert(1)</script>\n\n<img src=x onerror="alert(1)">\n\n<iframe src="https://evil.example"></iframe>\n\n<b onclick="x()">hi</b>'}</Markdown>,
