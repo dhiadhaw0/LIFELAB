@@ -161,12 +161,13 @@ def assign_articles(people, rng):
 
 def seed_person(p: Person, base: str, all_books):
     rng, c = p.rng, p.client
-    # profile
-    c.ok("PUT", "/api/v1/users/me", json={"displayName": p.name, "bio": content_people.bio(rng, p.lang, p.city)})
-    initials = (p.first[0] + p.last.split()[-1][0]).upper()
-    if rng.random() < 0.8:
-        r = c.call("PUT", "/api/v1/users/me/avatar", files={"file": ("a.jpg", images.avatar(p.idx, initials), "image/jpeg")})
-    c.ok("PUT", "/api/v1/users/me/visibility", json={"publicProfile": p.public})
+    # profile (left untouched for an existing real account: name, bio, avatar and visibility are theirs)
+    if not getattr(p, "keep_profile", False):
+        c.ok("PUT", "/api/v1/users/me", json={"displayName": p.name, "bio": content_people.bio(rng, p.lang, p.city)})
+        initials = (p.first[0] + p.last.split()[-1][0]).upper()
+        if rng.random() < 0.8:
+            c.call("PUT", "/api/v1/users/me/avatar", files={"file": ("a.jpg", images.avatar(p.idx, initials), "image/jpeg")})
+        c.ok("PUT", "/api/v1/users/me/visibility", json={"publicProfile": p.public})
 
     # WRITE
     for art in p.articles:
@@ -181,8 +182,8 @@ def seed_person(p: Person, base: str, all_books):
 
     # READ
     if "reader" in p.roles:
-        n = rng.randint(4, 11)
-        chosen = rng.sample(all_books, n)
+        n = getattr(p, "book_count", None) or rng.randint(4, 11)
+        chosen = rng.sample(all_books, min(n, len(all_books)))
         created = []
         for title, author, cat, pages in chosen:
             status = rng.choices(["COMPLETED", "READING", "PLANNED"], [55, 20, 25])[0]
@@ -447,6 +448,53 @@ def showcase(args):
     say(f"showcase account ready: {p.email} / {PASSWORD}  ({len(p.published)} articles published)")
 
 
+def adopt(args):
+    """Fill an existing real local account with demo content, keeping its name, bio, avatar and privacy as they are.
+    The account's password hash is swapped for the demo one for the duration of the run and put back, byte for byte,
+    in a finally block; nothing about the owner's credentials remains changed."""
+    host = urlparse(args.base).hostname
+    if host not in ("localhost", "127.0.0.1"):
+        sys.exit("refusing to seed anything but a local instance")
+    em = args.adopt.lower()
+    q = lambda sql: psql(sql, args.db_container, args.db_user, args.db_name)
+    if "'" in em:
+        sys.exit("invalid address")
+    original = q(f"select password_hash from users where email = '{em}'")
+    demo = q(f"select password_hash from users where email = 'demo@{DOMAIN}'")
+    if not original or not demo:
+        sys.exit("account or demo account not found (run --showcase first)")
+    name = q(f"select display_name from user_profiles p join users u on u.id = p.user_id where u.email = '{em}'")
+    rng = random.Random(args.seed + 7)
+    p = Person(9000, rng)
+    p.name, p.email, p.lang, p.city, p.public = name, em, "fr", ("Tunis", "تونس"), False
+    p.first, p.last = name.split()[0], name.split()[-1]
+    p.roles = {"writer", "reader", "maker", "explorer", "grower", "thinker"}
+    p.keep_profile, p.book_count = True, 18
+    p.articles = [{"lang": l, "category": c, "title": t, "subtitle": st, "body": b, "tags": tg}
+                  for l, c, t, st, b, tg in content_articles.ADOPTED]
+    try:
+        q(f"update users set password_hash = '{demo}' where email = '{em}'")
+        c = Client(args.base)
+        r = c.call("POST", "/api/v1/auth/login", json={"email": em, "password": PASSWORD})
+        if r.status_code != 200:
+            sys.exit(f"could not sign in ({r.status_code})")
+        p.client, p.id = c, r.json()["id"]
+        seed_person(p, args.base, content_library.BOOKS)
+    finally:
+        q(f"update users set password_hash = '{original}' where email = '{em}'")
+        back = q(f"select password_hash = '{original}' from users where email = '{em}'")
+        say(f"original password hash restored: {back}")
+    # a few readers react to the new articles (rows added directly, dated after publication)
+    q(f"""set session_replication_role = replica;
+    insert into content_likes (id, user_id, target_type, target_id, created_at, updated_at)
+      select gen_random_uuid(), u.id, 'ARTICLE', po.id, t, t
+      from posts po join users me on me.id = po.author_id and me.email = '{em}' and po.status = 'PUBLISHED',
+           (select id from users where email like '%@{DOMAIN}' order by random() limit 40) u,
+           lateral (select po.published_at + (now() - po.published_at) * random() t) x
+      where random() < 0.6 on conflict do nothing;""")
+    say(f"done for {em}")
+
+
 def run(args):
     host = urlparse(args.base).hostname
     if host not in ("localhost", "127.0.0.1"):
@@ -511,6 +559,7 @@ if __name__ == "__main__":
     ap.add_argument("--users", type=int, default=150)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--purge", action="store_true")
+    ap.add_argument("--adopt", metavar="EMAIL", help="fill an existing local account with demo content (keeps its profile)")
     ap.add_argument("--showcase", action="store_true", help="add one fully populated demo account (demo@seed.invalid)")
     ap.add_argument("--backdate-only", action="store_true", help="redo only the spreading of dates")
     ap.add_argument("--purge-e2e", action="store_true", help="also remove the e2e-*@example.com test accounts")
@@ -519,4 +568,4 @@ if __name__ == "__main__":
     ap.add_argument("--db-user", default="lifelab")
     ap.add_argument("--db-name", default="lifelab")
     a = ap.parse_args()
-    purge(a) if a.purge else (backdate(a) if a.backdate_only else (showcase(a) if a.showcase else run(a)))
+    purge(a) if a.purge else (backdate(a) if a.backdate_only else (showcase(a) if a.showcase else (adopt(a) if a.adopt else run(a))))

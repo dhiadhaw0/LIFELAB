@@ -231,3 +231,53 @@ Jour 3 : marché le matin, quelques dattes à rapporter, et dernier tour de l'oa
 Conseils : emportez de l'eau, un chèche et des vêtements chauds pour la soirée. Le printemps et l'automne sont les saisons les plus agréables.""",
      ["voyage", "tozeur", "désert"]),
 ]
+
+# Written for the owner's own account (neutral first person, no personal claims).
+ADOPTED = [
+    ("fr", "Fintech", "Startups financières : trois questions à se poser avant de se lancer",
+     "Un point de départ pour les porteurs de projet.",
+     """Une idée de service financier peut sembler simple sur le papier, mais trois questions reviennent toujours.
+
+Quel problème précis résout-on, et pour qui ? « Faciliter les paiements » est trop large ; « permettre à un petit commerçant d'encaisser sans terminal coûteux » est un point de départ.
+
+Quel est le cadre réglementaire ? Dans la finance, la conformité n'est pas un détail : mieux vaut la comprendre avant d'écrire la première ligne de code.
+
+Comment gagne-t-on la confiance ? Un utilisateur confie de l'argent et des données ; la clarté, la sécurité et un support réactif comptent plus qu'une fonctionnalité de plus.
+
+Ces questions ne remplacent pas un conseil juridique ou financier, mais elles évitent bien des détours.""",
+     ["fintech", "startup", "entrepreneuriat"]),
+    ("fr", "Santé & bien-être", "Mes règles simples pour mieux dormir",
+     "Pas de recette miracle, juste de la régularité.",
+     """Dormir mieux ne demande pas de matériel compliqué. Voici les règles qui ont le plus d'effet.
+
+Se coucher et se lever à heures régulières, y compris le week-end. Le corps aime les repères.
+
+Éloigner les écrans la dernière heure, et ranger le téléphone hors de portée du lit.
+
+Garder la chambre fraîche, sombre et calme, et éviter la caféine en fin d'après-midi.
+
+Si le sommeil ne vient pas, se lever quelques minutes et lire quelque chose de calme plutôt que de regarder l'heure.
+
+Ces conseils sont généraux : en cas de difficultés persistantes, parlez-en à un professionnel de santé.""",
+     ["sommeil", "bien-être", "habitudes"]),
+    ("fr", "Livres & littérature", "Pourquoi relire un livre est (presque) toujours une bonne idée",
+     "On ne lit jamais deux fois le même texte.",
+     """Il y a des livres que l'on relit à intervalles réguliers, et chaque fois on y découvre autre chose.
+
+Ce n'est pas le livre qui change, c'est nous : nos expériences, nos questions, notre humeur. Un roman lu à vingt ans ne raconte pas la même histoire à trente.
+
+Relire permet aussi de remarquer ce qu'on avait manqué : une phrase, une structure, une idée glissée dans un chapitre.
+
+Mon conseil : garder une courte liste de trois ou quatre livres « de chevet », et se donner le droit de les rouvrir sans culpabilité.""",
+     ["lecture", "livres", "relecture"]),
+    ("fr", "Tech & Startups", "Apprendre à programmer en autodidacte : ce qui aide vraiment",
+     "Moins de tutoriels, plus de petits projets.",
+     """Beaucoup d'autodidactes s'épuisent à enchaîner les tutoriels sans rien construire. Ce qui fait avancer, c'est de réaliser de petits projets.
+
+Choisissez quelque chose d'utile pour vous : un suivi de dépenses, un carnet de lectures, un petit site pour un proche. Vous rencontrerez de vrais problèmes, et c'est là que l'on apprend.
+
+Lisez le code des autres, posez des questions précises, et relisez ce que vous avez écrit quelques semaines plus tard.
+
+Enfin, publiez votre travail, même imparfait. Un projet visible vaut mieux qu'un projet parfait caché dans un dossier.""",
+     ["programmation", "apprentissage", "projets"]),
+]

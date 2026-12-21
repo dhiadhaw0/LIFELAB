@@ -37,12 +37,17 @@ cd tools/seed
 pip install requests pillow
 python fetch_wikipedia.py         # only to refresh the downloaded articles
 python seed.py --users 150        # about 10 to 15 minutes
+python seed.py --showcase        # one fully populated account: demo@seed.invalid
+python seed.py --adopt you@example.com   # fill YOUR local account too (keeps your name, bio, avatar and privacy)
 python seed.py --purge            # removes every demo account and what it owns
 python seed.py --purge --purge-e2e   # also removes the e2e-*@example.com accounts left by the browser tests
 ```
 
 Run with the same `--seed` for the same community. Uploaded images of removed accounts stay in `backend/uploads` (delete
 that folder to reclaim the space).
+
+`--adopt` swaps the account's password hash for the demo one while it runs and restores the original, byte for byte, in a
+`finally` block (it prints whether the restore succeeded). It only works on `localhost`.
 
 ## Please read
 
