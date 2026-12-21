@@ -17,7 +17,7 @@ export function EmptyState({
       <span className="grid size-11 place-items-center rounded-full bg-sand text-terracotta [&_svg]:size-5" aria-hidden>
         {icon}
       </span>
-      <h3 className="font-heading text-lg font-semibold">{title}</h3>
+      <h2 className="font-heading text-lg font-semibold">{title}</h2>
       <p className="max-w-sm text-sm text-muted-foreground">{description}</p>
       {action}
     </div>

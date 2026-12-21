@@ -30,9 +30,9 @@ export function IdeaCard({ idea }: { idea: Idea }) {
     <li className="flex flex-col gap-3 rounded-3xl bg-card p-5 shadow-soft ring-1 ring-border">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <h3 className="font-heading text-lg font-semibold break-words">{idea.title}</h3>
+          <h2 className="font-heading text-lg font-semibold break-words">{idea.title}</h2>
           <div className="flex flex-wrap items-center gap-2">
-            {idea.pinned && <Badge className="border-0 bg-terracotta/15 text-terracotta">Pinned</Badge>}
+            {idea.pinned && <Badge className="border-0 bg-terracotta/15 text-terracotta-ink">Pinned</Badge>}
             {idea.area && <Badge className="border-0 bg-sand text-muted-foreground">{AREA_LABEL[idea.area]}</Badge>}
           </div>
         </div>

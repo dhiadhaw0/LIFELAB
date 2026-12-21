@@ -47,7 +47,7 @@ function Activity() {
           <MonthBars months={data.months} label={`Milestones per month in ${year}`} noun="milestone" verb="reached" period={`in ${year}`} />
           <p className="mt-4 text-sm text-muted-foreground">
             {data.total} in {year}, on {data.activeDays} different {data.activeDays === 1 ? "day" : "days"}.{" "}
-            <Link href="/journey/recap" className="text-terracotta underline-offset-4 hover:underline">
+            <Link href="/journey/recap" className="text-terracotta underline underline-offset-4">
               Open the full recap
             </Link>
           </p>
@@ -86,7 +86,8 @@ export function StatsPage() {
             </section>
           ))
         )}
-        <Activity />
+        {/* Only once the numbers above are in place: content that arrives under a placeholder would otherwise be pushed down the page. */}
+        {data && <Activity />}
       </div>
     </>
   );

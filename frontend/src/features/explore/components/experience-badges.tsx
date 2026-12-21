@@ -5,7 +5,7 @@ import { KIND_LABEL, STATUS_LABEL, type ExperienceKind, type ExperienceStatus } 
 
 const STYLE: Record<ExperienceStatus, string> = {
   WISHLIST: "bg-sand text-muted-foreground",
-  PLANNED: "bg-terracotta/15 text-terracotta",
+  PLANNED: "bg-terracotta/15 text-terracotta-ink",
   DONE: "bg-secondary text-secondary-foreground",
 };
 

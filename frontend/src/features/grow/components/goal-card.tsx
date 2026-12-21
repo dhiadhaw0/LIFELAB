@@ -6,7 +6,7 @@ import { formatDay } from "../format";
 import { GOAL_STATUS_LABEL, type GoalStatus, type GoalSummary } from "../types";
 
 const STYLE: Record<GoalStatus, string> = {
-  ACTIVE: "bg-terracotta/15 text-terracotta",
+  ACTIVE: "bg-terracotta/15 text-terracotta-ink",
   ACHIEVED: "bg-secondary text-secondary-foreground",
   PAUSED: "bg-sand text-muted-foreground",
   LET_GO: "bg-sand text-muted-foreground",

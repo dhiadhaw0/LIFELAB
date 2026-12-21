@@ -4,7 +4,7 @@ import { KIND_LABEL, STATUS_LABEL, type PostKind, type PostStatus } from "../typ
 const STATUS_STYLE: Record<PostStatus, string> = {
   DRAFT: "bg-sand text-muted-foreground",
   PRIVATE: "bg-secondary text-secondary-foreground",
-  PUBLISHED: "bg-terracotta/15 text-terracotta",
+  PUBLISHED: "bg-terracotta/15 text-terracotta-ink",
 };
 
 export function StatusBadge({ status }: { status: PostStatus }) {

@@ -3,7 +3,7 @@ import { DIFFICULTY_LABEL, STATUS_LABEL, type Difficulty, type ProjectStatus } f
 
 const STYLE: Record<ProjectStatus, string> = {
   PLANNED: "bg-sand text-muted-foreground",
-  IN_PROGRESS: "bg-terracotta/15 text-terracotta",
+  IN_PROGRESS: "bg-terracotta/15 text-terracotta-ink",
   PAUSED: "bg-sand text-foreground/70",
   COMPLETED: "bg-secondary text-secondary-foreground",
 };

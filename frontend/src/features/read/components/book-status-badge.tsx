@@ -3,7 +3,7 @@ import { STATUS_LABEL, type BookStatus } from "../types";
 
 const STYLE: Record<BookStatus, string> = {
   PLANNED: "bg-sand text-muted-foreground",
-  READING: "bg-terracotta/15 text-terracotta",
+  READING: "bg-terracotta/15 text-terracotta-ink",
   COMPLETED: "bg-secondary text-secondary-foreground",
 };
 

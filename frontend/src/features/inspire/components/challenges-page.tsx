@@ -39,7 +39,7 @@ function ChallengeCard({ c }: { c: ChallengeSummary }) {
           {c.title}
         </Link>
         <div className="flex flex-wrap items-center gap-2">
-          <Badge className={`border-0 ${c.status === "ACTIVE" ? "bg-terracotta/15 text-terracotta" : "bg-sand text-muted-foreground"}`}>
+          <Badge className={`border-0 ${c.status === "ACTIVE" ? "bg-terracotta/15 text-terracotta-ink" : "bg-sand text-muted-foreground"}`}>
             {CHALLENGE_STATUS_LABEL[c.status]}
           </Badge>
           {c.area && <Badge className="border-0 bg-sand text-muted-foreground">{AREA_LABEL[c.area]}</Badge>}

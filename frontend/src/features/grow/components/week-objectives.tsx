@@ -46,7 +46,7 @@ export function WeekObjectives() {
           <p className="text-sm font-medium">{week === thisWeek ? "This week" : weekRange(week, addDays(week, 6))}</p>
           <p className="text-xs text-muted-foreground">
             {week === thisWeek ? weekRange(week, addDays(week, 6)) : (
-              <button type="button" className="text-terracotta underline-offset-4 hover:underline" onClick={() => setWeek(thisWeek)}>
+              <button type="button" className="text-terracotta underline underline-offset-4" onClick={() => setWeek(thisWeek)}>
                 Back to this week
               </button>
             )}

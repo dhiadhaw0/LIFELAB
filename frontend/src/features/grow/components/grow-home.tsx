@@ -76,7 +76,7 @@ export function GrowHome() {
                 {data.topGoals.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
                     No goal in focus right now.{" "}
-                    <Link href="/grow/goals" className="text-terracotta underline-offset-4 hover:underline">
+                    <Link href="/grow/goals" className="text-terracotta underline underline-offset-4">
                       Set one at your own pace.
                     </Link>
                   </p>
