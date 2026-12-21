@@ -187,3 +187,47 @@ I also marked each day on a calendar. Seeing a chain of ticks grow made me not w
 After sixty days I did not need the rules anymore. The habit had its own momentum. Start smaller than feels reasonable.""",
      ["habits", "psychology", "reading"]),
 ]
+
+# Written for the showcase account (a fully populated demo profile).
+SHOWCASE = [
+    ("fr", "Fintech", "Ouvrir son premier compte d'épargne : les questions à se poser",
+     "Avant de choisir, quelques repères simples.",
+     """Ouvrir un compte d'épargne n'est pas compliqué, mais c'est une décision qui mérite quelques questions.
+
+À quoi sert cet argent ? Un fonds d'urgence doit rester disponible à tout moment ; un projet dans deux ans ne se gère pas comme une retraite dans trente ans.
+
+Quels sont les frais et les conditions ? Regardez les frais de tenue de compte, les plafonds de dépôt et la facilité de retrait.
+
+Qui garantit mes dépôts, et qui peut m'expliquer le produit en termes clairs ? Une bonne banque ou un bon service répond sans jargon.
+
+Enfin, automatisez : un virement le jour de la paie rend l'épargne régulière sans effort. Ce texte est un repère général, pas un conseil financier personnalisé.""",
+     ["épargne", "fintech", "finances personnelles"]),
+    ("fr", "Psychologie", "Le syndrome de l'imposteur : le reconnaître et l'apprivoiser",
+     "Ce que j'ai compris en changeant de poste.",
+     """Le jour de ma promotion, je n'ai pas ressenti de la fierté mais de la peur : et si l'on découvrait que je ne méritais pas cette place ?
+
+J'ai appris que ce sentiment est très répandu, y compris chez des personnes très compétentes. Il ne prouve rien sur nos capacités, il révèle surtout notre exigence.
+
+Trois choses m'ont aidé. Noter mes réussites concrètes, avec la date et ce que j'ai fait. En parler à un collègue : presque tout le monde a vécu cela. Et accepter de ne pas tout savoir : demander de l'aide est une compétence.
+
+Le doute n'a pas disparu, mais il ne décide plus à ma place.""",
+     ["psychologie", "confiance en soi", "travail"]),
+    ("fr", "Livres & littérature", "Cinq livres qui m'ont réconcilié avec la lecture",
+     "Pour ceux qui ne trouvent plus le temps ou l'envie.",
+     """Il y a eu une période où je n'arrivais plus à terminer un livre. Voici ce qui m'a aidé à y revenir.
+
+« Le Petit Prince » : court, relisible à tout âge. « La Statue de sel » d'Albert Memmi : une voix tunisienne qui parle de l'identité. « Aghani al-Hayat » d'Abou el Kacem Chebbi : de la poésie à lire à voix haute. « Atomic Habits » de James Clear : pour construire un rituel de lecture. « Sapiens » de Yuval Noah Harari : pour se remettre au long cours.
+
+Mon conseil : commencer par des livres courts, lire dix pages par jour et ne pas culpabiliser d'abandonner un titre qui ne vous parle pas.""",
+     ["livres", "lecture", "littérature"]),
+    ("fr", "Voyage", "Un week-end à Tozeur : itinéraire en trois jours",
+     "Palmeraie, dunes et architecture de briques.",
+     """Jour 1 : arrivée à Tozeur en fin de matinée, déjeuner simple puis balade dans la palmeraie et le quartier d'Ouled el Hadef, avec ses façades de briques décorées. Thé à la menthe au coucher du soleil.
+
+Jour 2 : départ tôt vers les oasis de montagne, puis route sur le chott el-Djérid. Le paysage change toutes les dix minutes. Retour pour le dîner.
+
+Jour 3 : marché le matin, quelques dattes à rapporter, et dernier tour de l'oasis avant la route.
+
+Conseils : emportez de l'eau, un chèche et des vêtements chauds pour la soirée. Le printemps et l'automne sont les saisons les plus agréables.""",
+     ["voyage", "tozeur", "désert"]),
+]

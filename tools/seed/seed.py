@@ -364,6 +364,8 @@ def social(people, rng):
 
 
 BACKDATE = """
+-- the updated_at triggers would put every row back to "now": switch them off for this session only
+set session_replication_role = replica;
 update users set created_at = now() - (random() * 260 + 4) * interval '1 day' where email like '%@{d}';
 update users set updated_at = created_at, last_login_at = now() - random() * interval '6 days' where email like '%@{d}';
 update user_profiles p set created_at = u.created_at, updated_at = u.created_at from users u where u.id = p.user_id and u.email like '%@{d}';
@@ -408,6 +410,41 @@ def purge(args):
         m = psql("select count(*) from users where email like 'e2e-%@example.com'", args.db_container, args.db_user, args.db_name)
         psql("delete from users where email like 'e2e-%@example.com'", args.db_container, args.db_user, args.db_name)
         say(f"removed {m} leftover end-to-end test accounts")
+
+
+def showcase(args):
+    """One extra, fully populated account to browse the product with: every module filled, public profile, many followers."""
+    host = urlparse(args.base).hostname
+    if host not in ("localhost", "127.0.0.1"):
+        sys.exit("refusing to seed anything but a local instance")
+    rng = random.Random(args.seed + 99)
+    p = Person(0, rng)
+    p.first, p.last, p.name, p.email, p.lang = "Amira", "Ben Salah", "Amira Ben Salah", f"demo@{DOMAIN}", "fr"
+    p.city, p.public = ("Tunis", "تونس"), True
+    p.roles = {"writer", "reader", "maker", "explorer", "grower", "thinker"}
+    p.articles = [{"lang": l, "category": c, "title": t, "subtitle": st, "body": b, "tags": tg}
+                  for l, c, t, st, b, tg in content_articles.SHOWCASE]
+    c = Client(args.base)
+    c.call("POST", "/api/v1/auth/register", json={"email": p.email, "password": PASSWORD, "displayName": p.name})
+    psql(f"update users set email_verified = true where email = '{p.email}'", args.db_container, args.db_user, args.db_name)
+    r = c.call("POST", "/api/v1/auth/login", json={"email": p.email, "password": PASSWORD})
+    p.client, p.id = c, r.json()["id"]
+    seed_person(p, args.base, content_library.BOOKS)
+    rows = psql(f"select email from users where email like '%@{DOMAIN}' and email <> '{p.email}' order by random() limit 60",
+                args.db_container, args.db_user, args.db_name).split()
+    for em in rows:
+        o = Client(args.base)
+        if o.call("POST", "/api/v1/auth/login", json={"email": em, "password": PASSWORD}).status_code != 200:
+            continue
+        o.call("POST", "/api/v1/follows", json={"userId": p.id})
+        for a in p.published:
+            if rng.random() < 0.5:
+                o.call("POST", "/api/v1/likes", json={"targetType": "ARTICLE", "targetId": a})
+            if rng.random() < 0.15:
+                o.call("POST", "/api/v1/comments", json={"targetType": "ARTICLE", "targetId": a,
+                                                          "body": rng.choice(content_life.COMMENTS["fr"])})
+    backdate(args)
+    say(f"showcase account ready: {p.email} / {PASSWORD}  ({len(p.published)} articles published)")
 
 
 def run(args):
@@ -474,10 +511,12 @@ if __name__ == "__main__":
     ap.add_argument("--users", type=int, default=150)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--purge", action="store_true")
+    ap.add_argument("--showcase", action="store_true", help="add one fully populated demo account (demo@seed.invalid)")
+    ap.add_argument("--backdate-only", action="store_true", help="redo only the spreading of dates")
     ap.add_argument("--purge-e2e", action="store_true", help="also remove the e2e-*@example.com test accounts")
     ap.add_argument("--mailpit", default="http://localhost:8025")
     ap.add_argument("--db-container", default="lifelab-db-1")
     ap.add_argument("--db-user", default="lifelab")
     ap.add_argument("--db-name", default="lifelab")
     a = ap.parse_args()
-    purge(a) if a.purge else run(a)
+    purge(a) if a.purge else (backdate(a) if a.backdate_only else (showcase(a) if a.showcase else run(a)))

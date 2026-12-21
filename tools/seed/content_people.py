@@ -48,5 +48,5 @@ def bio(rng, lang: str, city: tuple) -> str:
     if lang == "en":
         return (f"{rng.choice(JOBS_EN).capitalize()} based in {city[0]}. Into {rng.choice(INTERESTS_EN)} and "
                 f"{rng.choice(INTERESTS_EN)}. Writing down what I learn along the way.")
-    return (f"{rng.choice(JOBS_FR).capitalize()} à {city[0]}. Passionné(e) de {rng.choice(INTERESTS_FR)} et de "
+    return (f"{rng.choice(JOBS_FR).capitalize()} à {city[0]}. Passionné(e) par {rng.choice(INTERESTS_FR)} et par "
             f"{rng.choice(INTERESTS_FR)}. Je note ici ce que j'apprends au fil des jours.")
