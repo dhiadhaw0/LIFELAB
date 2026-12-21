@@ -3,9 +3,11 @@ FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /workspace
 COPY .mvn .mvn
 COPY mvnw pom.xml ./
-RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -q dependency:go-offline
 COPY src src
-RUN --mount=type=cache,target=/root/.m2 sh mvnw -B -q -DskipTests package \
+# Dependencies download on a cache mount; retry because a flaky resolver inside the build container fails the first try.
+RUN --mount=type=cache,target=/root/.m2 \
+    for i in 1 2 3 4; do sh mvnw -B -q -DskipTests -Dmaven.wagon.http.retryHandler.count=5 package && break; \
+      [ "$i" = 4 ] && exit 1; echo "maven attempt $i failed, retrying" >&2; sleep 5; done \
  && java -Djarmode=tools -jar target/*.jar extract --layers --destination /extracted
 
 FROM eclipse-temurin:21-jre-alpine

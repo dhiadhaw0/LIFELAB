@@ -1,0 +1,10 @@
+# TLS terminator and reverse proxy. SITE_ADDRESS is your domain (certificates are obtained and renewed automatically),
+# or ":80" for plain HTTP behind another proxy, or "localhost" to try the stack locally with a local certificate.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	# Matches the backend's multipart limit (12 MB); larger bodies are refused before they reach the application.
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy frontend:3000
+}

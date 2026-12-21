@@ -10,7 +10,7 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules **Connect**, global search and statistics, the **Idea Box** and **challenges** are done (see [docs/roadmap.md](docs/roadmap.md)). The **optional AI assistant** is built and off by default (see [docs/assistant.md](docs/assistant.md)); quality and deployment hardening is what remains.
+> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules **Connect**, global search and statistics, the **Idea Box** and **challenges** are done (see [docs/roadmap.md](docs/roadmap.md)). The **optional AI assistant** is built and off by default (see [docs/assistant.md](docs/assistant.md)). Quality and deployment work is done too: [security](docs/security.md), [accessibility](docs/accessibility.md), [performance](docs/performance.md) and [deployment](docs/deployment.md), each with what was and was not verified.
 > See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites
@@ -87,12 +87,15 @@ cd frontend && npm run lint && npm run typecheck
 ```
 backend/    Spring Boot modular monolith (com.lifelab.{config,security,common,auth,user,write,read,create,explore,grow,connect,inspire,assistant,journey,notification,search,stats,storage})
 frontend/   Next.js app (src/app routes, src/components, src/lib/api centralized API client)
-docs/       architecture, auth, database, storage, write, read and roadmap
-docker-compose.yml   local PostgreSQL, Mailpit and backend
+docs/       architecture, auth, database, storage, module guides, security, accessibility, performance, deployment, roadmap
+docker-compose.yml        local PostgreSQL, Mailpit and backend
+docker-compose.prod.yml   production stack (Caddy, frontend, backend, PostgreSQL); see docs/deployment.md
+deploy/                   Caddyfile and smoke test; .github/workflows/ci.yml is the CI pipeline (not yet run)
 ```
 
 ## Deployment
 
-Documented fully in Phase 5. Summary of the intended shape: frontend on Vercel (or any Node host) with `BACKEND_URL`
-pointing at the API; backend as the Docker image built from `backend/Dockerfile` on a Java-friendly host, with managed
-PostgreSQL, `SPRING_PROFILES_ACTIVE=prod` and the variables above.
+One server with Docker: `cp .env.production.example .env.production`, fill it in, then
+`docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build` and `deploy/smoke.sh https://your.domain`.
+Configuration, backups, upgrades, the first administrator and the limits (single backend instance, in-memory rate limiter)
+are in [docs/deployment.md](docs/deployment.md).
