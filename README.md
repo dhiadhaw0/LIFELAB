@@ -10,7 +10,7 @@ A personal life companion and creative community: write, read, create, explore, 
 | Database | PostgreSQL 16 |
 | Tooling | Maven Wrapper, Docker Compose, Vitest, Playwright, JUnit 5 + Testcontainers, ArchUnit |
 
-> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules **Connect**, global search and statistics, the **Idea Box** and **challenges** are done (see [docs/roadmap.md](docs/roadmap.md)). The **optional AI assistant** is built and off by default (see [docs/assistant.md](docs/assistant.md)). Quality and deployment work is done too: [security](docs/security.md), [accessibility](docs/accessibility.md), [performance](docs/performance.md) and [deployment](docs/deployment.md), each with what was and was not verified.
+> **Status:** Foundation, authentication, profile and uploads, the **Write**, **Read**, **Create**, **Explore**, **Grow** and **My Life Journey** modules **Connect**, global search and statistics, the **Idea Box** and **challenges** are done (see [docs/roadmap.md](docs/roadmap.md)). The **optional AI assistant** is built and off by default (see [docs/assistant.md](docs/assistant.md)). Quality and deployment work is done too: [security](docs/security.md), [accessibility](docs/accessibility.md), [performance](docs/performance.md) and [deployment](docs/deployment.md), each with what was and was not verified. To see it lived in, [docs/demo-data.md](docs/demo-data.md) explains how to fill a local copy with a fictional Tunisian community.
 > See [docs/architecture.md](docs/architecture.md), [docs/auth.md](docs/auth.md), [docs/database.md](docs/database.md) and [docs/roadmap.md](docs/roadmap.md).
 
 ## Prerequisites
