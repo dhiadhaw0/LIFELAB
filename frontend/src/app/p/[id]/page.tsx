@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clock } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
@@ -44,9 +43,7 @@ export default async function PublicArticlePage({ params }: { params: Promise<{ 
   return (
     <div className="min-h-dvh bg-background">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
-        <Link href="/" aria-label="LIFELAB home">
-          <Logo />
-        </Link>
+        <Logo href="/" />
         <PublicNav />
       </header>
       <main className="mx-auto max-w-3xl px-6 pb-24">

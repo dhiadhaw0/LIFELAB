@@ -56,6 +56,8 @@ test("a public profile is found, followed and read; likes, comments and saves re
   const res = await stranger.page.goto(profilePath);
   expect(res!.status()).toBe(200);
   await expect(stranger.page.getByRole("heading", { level: 1, name: adaName })).toBeVisible();
+  // the page header must not nest one link inside another (invalid HTML, a hydration error in the browser)
+  await expect(stranger.page.locator("a a")).toHaveCount(0);
   await expect(stranger.page.getByRole("link", { name: "Notes on engines" })).toBeVisible();
   await expect(stranger.page.getByRole("link", { name: "Log in to follow" })).toBeVisible();
   expect(await stranger.page.content()).not.toContain("@example.com");
@@ -108,6 +110,7 @@ test("a public profile is found, followed and read; likes, comments and saves re
   // she can remove a comment on her own article
   await page.goto(`/p/${articleId}`);
   const hers = page.getByRole("region", { name: /Comments/ });
+  await expect(page.locator("a a")).toHaveCount(0);
   await hers.getByRole("button", { name: "Delete" }).click();
   await hers.getByRole("button", { name: "Yes, delete this comment" }).click();
   await expect(hers.getByText("No comments yet")).toBeVisible();
